@@ -2,6 +2,165 @@ const $ = (id) => document.getElementById(id);
 
 i18n.applyI18n();
 
+// ---------- 上傳紀錄 ----------
+const historyListEl = $("historyList");
+const historyEmptyEl = $("historyEmpty");
+const historyMsgEl = $("historyMsg");
+const historySearchEl = $("historySearch");
+const historyTargetEl = $("historyTarget");
+const historyDateEl = $("historyDate");
+let uploadHistory = [];
+
+function historyMessage(message, ok = true) {
+  historyMsgEl.textContent = message;
+  historyMsgEl.style.color = ok ? "#188038" : "#d93025";
+}
+
+function renderHistory() {
+  const query = historySearchEl.value.trim().toLocaleLowerCase();
+  const target = historyTargetEl.value;
+  const days = Number(historyDateEl.value) || 0;
+  const threshold = days ? Date.now() - days * 24 * 60 * 60 * 1000 : 0;
+  const matches = uploadHistory
+    .map((entry, index) => ({ entry, index }))
+    .filter(({ entry }) => {
+      const date = Number(entry?.at) || 0;
+      const text = `${entry?.name || ""} ${entry?.url || ""}`.toLocaleLowerCase();
+      return (!query || text.includes(query)) &&
+        (target === "all" || entry?.target === target) &&
+        (!threshold || date >= threshold);
+    })
+    .sort((a, b) => (Number(b.entry?.at) || 0) - (Number(a.entry?.at) || 0));
+
+  historyListEl.replaceChildren();
+  historyEmptyEl.style.display = matches.length ? "none" : "block";
+
+  for (const { entry, index } of matches) {
+    const li = document.createElement("li");
+    const info = document.createElement("div");
+    info.className = "historyInfo";
+
+    const name = document.createElement("div");
+    name.className = "historyName";
+    name.textContent = entry.name || t("defaultImageName");
+
+    const url = document.createElement("a");
+    url.className = "historyUrl";
+    url.textContent = entry.url || "";
+    url.href = entry.url || "#";
+    url.target = "_blank";
+    url.rel = "noopener noreferrer";
+    let validUrl = true;
+    try {
+      if (new URL(entry.url).protocol !== "https:") throw new Error("Invalid URL");
+    } catch {
+      validUrl = false;
+      url.removeAttribute("href");
+    }
+
+    const meta = document.createElement("div");
+    meta.className = "historyMeta";
+    const targetName = entry.target === "imglink" ? "ImgLink" : entry.target === "uguu" ? "Uguu" : t("unknownTarget");
+    const date = Number(entry.at) ? new Date(Number(entry.at)).toLocaleString() : t("unknownDate");
+    meta.textContent = `${targetName} · ${date}`;
+    const checkResult = document.createElement("div");
+    checkResult.className = "historyCheckResult";
+    info.append(name, url, meta, checkResult);
+
+    const actions = document.createElement("div");
+    actions.className = "historyActions";
+    const check = document.createElement("button");
+    check.type = "button";
+    check.textContent = t("checkLink");
+    check.disabled = !validUrl;
+    check.addEventListener("click", () => {
+      check.disabled = true;
+      checkResult.textContent = t("checkingLink");
+      checkResult.style.color = "#666";
+      const image = new Image();
+      image.referrerPolicy = "no-referrer";
+      image.style.cssText = "position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;";
+      document.body.append(image);
+      let finished = false;
+      const finish = (message, ok) => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        image.onload = null;
+        image.onerror = null;
+        image.remove();
+        check.disabled = false;
+        checkResult.textContent = t(message);
+        checkResult.style.color = ok ? "#188038" : "#d93025";
+      };
+      const timer = setTimeout(() => finish("linkCheckTimedOut", false), 15000);
+      image.onload = () => finish("linkReachable", true);
+      image.onerror = () => finish("linkUnavailable", false);
+      image.src = entry.url;
+    });
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.textContent = t("copyUrl");
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(entry.url);
+        historyMessage(t("historyCopied"));
+      } catch {
+        const field = document.createElement("textarea");
+        field.value = entry.url || "";
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.append(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        historyMessage(t(copied ? "historyCopied" : "historyCopyFailed"), copied);
+      }
+    });
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "danger";
+    remove.textContent = t("remove");
+    remove.addEventListener("click", async () => {
+      uploadHistory.splice(index, 1);
+      await chrome.storage.local.set({ history: uploadHistory });
+      renderHistory();
+      historyMessage(t("historyEntryRemoved"));
+    });
+
+    actions.append(check, copy, remove);
+    li.append(info, actions);
+    historyListEl.append(li);
+  }
+}
+
+historySearchEl.addEventListener("input", renderHistory);
+historyTargetEl.addEventListener("change", renderHistory);
+historyDateEl.addEventListener("change", renderHistory);
+historyTargetEl.setAttribute("aria-label", t("historyHostFilter"));
+historyDateEl.setAttribute("aria-label", t("historyDateFilter"));
+
+$("clearHistory").addEventListener("click", async () => {
+  if (!uploadHistory.length) return;
+  if (!confirm(t("confirmClearHistory"))) return;
+  uploadHistory = [];
+  await chrome.storage.local.set({ history: [] });
+  renderHistory();
+  historyMessage(t("historyCleared"));
+});
+
+async function loadHistory() {
+  const { history = [] } = await chrome.storage.local.get("history");
+  uploadHistory = Array.isArray(history) ? history.filter((entry) => entry && typeof entry === "object") : [];
+  renderHistory();
+}
+
+loadHistory();
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.history) loadHistory();
+});
+
 // ---------- ImgLink API Key ----------
 const keyInput = $("key");
 const statusEl = $("status");

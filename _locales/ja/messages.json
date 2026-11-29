@@ -50,6 +50,7 @@
       }
     }
   },
+  "autoUploadSkipped": { "message": "$count$ 枚の画像をスキップしました", "placeholders": { "count": { "content": "$1", "example": "1" } } },
   "modeAll": {
     "message": "Discord・Stoat 全体を対象にする"
   },
@@ -338,6 +339,29 @@
   "uploading": {
     "message": "アップロード中…"
   },
+  "readingImage": {
+    "message": "画像を読み込み中…"
+  },
+  "uploadElapsed": {
+    "message": "$target$ に送信中、ホストの応答待ち（$seconds$ 秒）…",
+    "placeholders": {
+      "target": { "content": "$1", "example": "Uguu" },
+      "seconds": { "content": "$2", "example": "12" }
+    }
+  },
+  "uploadNetworkError": {
+    "message": "接続に失敗しました。ネットワークまたはホストの状態を確認してください。"
+  },
+  "uploadResponseError": {
+    "message": "ホストは応答しましたが、画像 URL が見つかりませんでした。"
+  },
+  "retryOtherHost": {
+    "message": "別のホストで再試行"
+  },
+  "extensionCommunicationError": {
+    "message": "拡張機能のバックグラウンドサービスから応答がありません"
+  },
+  "extensionContextReloaded": { "message": "拡張機能が再読み込みされました。アップロードを再開する前にこのタブを更新してください。" },
   "fileTooLarge": {
     "message": "ファイルが 200MB を超えています"
   },
@@ -362,6 +386,35 @@
   "unknownTarget": {
     "message": "不明なアップロード先です"
   },
+  "historyHeading": { "message": "アップロード履歴" },
+  "historySearchPlaceholder": { "message": "ファイル名または URL を検索" },
+  "historyAllHosts": { "message": "すべてのホスト" },
+  "historyAnyDate": { "message": "すべての日付" },
+  "historyLast7Days": { "message": "過去 7 日間" },
+  "historyLast30Days": { "message": "過去 30 日間" },
+  "historyHostFilter": { "message": "ホストで絞り込む" },
+  "historyDateFilter": { "message": "日付で絞り込む" },
+  "clearHistory": { "message": "履歴をすべて削除" },
+  "historyEmpty": { "message": "該当する履歴はありません。" },
+  "copyUrl": { "message": "URL をコピー" },
+  "historyCopied": { "message": "画像 URL をコピーしました" },
+  "historyCopyFailed": { "message": "コピーに失敗しました。URL を手動で選択してください。" },
+  "historyEntryRemoved": { "message": "履歴を削除しました" },
+  "confirmClearHistory": { "message": "アップロード履歴をすべて削除しますか？" },
+  "historyCleared": { "message": "アップロード履歴を削除しました" },
+  "unknownDate": { "message": "日付不明" },
+  "preflightKeyRequired": { "message": "開始前チェック：ImgLink API Key を設定するか、Uguu に切り替えてください。" },
+  "preflightNoEligibleFiles": { "message": "チェック完了：選択した画像はすべて空、サイズ上限超過、または形式が無効です。" },
+  "emptyFile": { "message": "画像ファイルに内容がありません" },
+  "skipCurrent": { "message": "この画像をスキップ" },
+  "uploadSkipped": { "message": "スキップしました（未アップロード）" },
+  "reuseDuplicateConfirm": { "message": "同一の画像がアップロード済みです。以前の URL を再利用しますか？「いいえ」で再アップロードします。" },
+  "reusedExistingUrl": { "message": "以前の画像 URL を再利用しました" },
+  "checkLink": { "message": "リンクを確認" },
+  "checkingLink": { "message": "画像リンクを読み込み中…" },
+  "linkReachable": { "message": "リンクを読み込めます" },
+  "linkUnavailable": { "message": "読み込めません。期限切れ、アクセス制限、またはホスト側の拒否の可能性があります" },
+  "linkCheckTimedOut": { "message": "確認がタイムアウトしました。リンクの状態は不明です" },
   "aboutHeading": {
     "message": "作者について・寄付"
   },

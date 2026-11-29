@@ -50,6 +50,7 @@
       }
     }
   },
+  "autoUploadSkipped": { "message": "已跳過 $count$ 張圖片", "placeholders": { "count": { "content": "$1", "example": "1" } } },
   "modeAll": {
     "message": "整個 Discord / Stoat 都攔截"
   },
@@ -338,6 +339,29 @@
   "uploading": {
     "message": "上傳中…"
   },
+  "readingImage": {
+    "message": "正在讀取圖片…"
+  },
+  "uploadElapsed": {
+    "message": "正在傳送至 $target$，等待圖床回應（$seconds$ 秒）…",
+    "placeholders": {
+      "target": { "content": "$1", "example": "Uguu" },
+      "seconds": { "content": "$2", "example": "12" }
+    }
+  },
+  "uploadNetworkError": {
+    "message": "連線失敗，請檢查網路或圖床服務狀態"
+  },
+  "uploadResponseError": {
+    "message": "圖床已回應，但回傳內容中找不到圖片網址"
+  },
+  "retryOtherHost": {
+    "message": "改用另一個圖床重試"
+  },
+  "extensionCommunicationError": {
+    "message": "無法取得擴充功能背景服務回應"
+  },
+  "extensionContextReloaded": { "message": "擴充功能已重新載入，請重新整理此分頁後再使用上傳功能。" },
   "fileTooLarge": {
     "message": "檔案超過 200MB"
   },
@@ -362,6 +386,35 @@
   "unknownTarget": {
     "message": "未知的上傳目標"
   },
+  "historyHeading": { "message": "上傳紀錄" },
+  "historySearchPlaceholder": { "message": "搜尋檔名或網址" },
+  "historyAllHosts": { "message": "所有圖床" },
+  "historyAnyDate": { "message": "所有日期" },
+  "historyLast7Days": { "message": "最近 7 天" },
+  "historyLast30Days": { "message": "最近 30 天" },
+  "historyHostFilter": { "message": "依圖床篩選" },
+  "historyDateFilter": { "message": "依日期篩選" },
+  "clearHistory": { "message": "清除全部紀錄" },
+  "historyEmpty": { "message": "沒有符合條件的上傳紀錄。" },
+  "copyUrl": { "message": "複製網址" },
+  "historyCopied": { "message": "已複製圖片網址" },
+  "historyCopyFailed": { "message": "複製失敗，請手動選取網址複製" },
+  "historyEntryRemoved": { "message": "已刪除這筆紀錄" },
+  "confirmClearHistory": { "message": "確定要清除全部上傳紀錄嗎？" },
+  "historyCleared": { "message": "已清除全部上傳紀錄" },
+  "unknownDate": { "message": "日期不明" },
+  "preflightKeyRequired": { "message": "開始前檢查：請先設定 ImgLink API Key，或改用 Uguu。" },
+  "preflightNoEligibleFiles": { "message": "檢查完成：所選圖片都超過大小上限、沒有內容或格式無效。" },
+  "emptyFile": { "message": "圖片檔沒有內容" },
+  "skipCurrent": { "message": "跳過這張" },
+  "uploadSkipped": { "message": "已跳過，未上傳" },
+  "reuseDuplicateConfirm": { "message": "找到完全相同的已上傳圖片。要重用先前的網址嗎？選「否」會重新上傳。" },
+  "reusedExistingUrl": { "message": "已重用先前的圖片網址" },
+  "checkLink": { "message": "檢查連結" },
+  "checkingLink": { "message": "正在載入圖片連結…" },
+  "linkReachable": { "message": "連結可載入" },
+  "linkUnavailable": { "message": "無法載入；可能已失效、受限或被圖床拒絕" },
+  "linkCheckTimedOut": { "message": "檢查逾時；目前無法確認連結狀態" },
   "aboutHeading": {
     "message": "關於作者與贊助"
   },

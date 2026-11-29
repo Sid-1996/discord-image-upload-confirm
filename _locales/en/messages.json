@@ -50,6 +50,7 @@
       }
     }
   },
+  "autoUploadSkipped": { "message": "Skipped $count$ image(s)", "placeholders": { "count": { "content": "$1", "example": "1" } } },
   "modeAll": {
     "message": "Intercept across Discord and Stoat"
   },
@@ -338,6 +339,29 @@
   "uploading": {
     "message": "Uploading…"
   },
+  "readingImage": {
+    "message": "Reading image…"
+  },
+  "uploadElapsed": {
+    "message": "Sending to $target$; waiting for host response ($seconds$ sec)…",
+    "placeholders": {
+      "target": { "content": "$1", "example": "Uguu" },
+      "seconds": { "content": "$2", "example": "12" }
+    }
+  },
+  "uploadNetworkError": {
+    "message": "Connection failed. Check your network or the image host status."
+  },
+  "uploadResponseError": {
+    "message": "The host responded, but its reply did not contain an image URL."
+  },
+  "retryOtherHost": {
+    "message": "Retry with other host"
+  },
+  "extensionCommunicationError": {
+    "message": "Could not get a response from the extension background service"
+  },
+  "extensionContextReloaded": { "message": "The extension was reloaded. Refresh this tab before using uploads again." },
   "fileTooLarge": {
     "message": "File exceeds 200MB"
   },
@@ -362,6 +386,35 @@
   "unknownTarget": {
     "message": "Unknown upload target"
   },
+  "historyHeading": { "message": "Upload history" },
+  "historySearchPlaceholder": { "message": "Search filenames or URLs" },
+  "historyAllHosts": { "message": "All hosts" },
+  "historyAnyDate": { "message": "Any date" },
+  "historyLast7Days": { "message": "Last 7 days" },
+  "historyLast30Days": { "message": "Last 30 days" },
+  "historyHostFilter": { "message": "Filter by image host" },
+  "historyDateFilter": { "message": "Filter by date" },
+  "clearHistory": { "message": "Clear all history" },
+  "historyEmpty": { "message": "No matching upload history." },
+  "copyUrl": { "message": "Copy URL" },
+  "historyCopied": { "message": "Image URL copied" },
+  "historyCopyFailed": { "message": "Copy failed. Select and copy the URL manually." },
+  "historyEntryRemoved": { "message": "History entry deleted" },
+  "confirmClearHistory": { "message": "Clear all upload history?" },
+  "historyCleared": { "message": "Upload history cleared" },
+  "unknownDate": { "message": "Unknown date" },
+  "preflightKeyRequired": { "message": "Preflight: enter an ImgLink API Key or switch to Uguu." },
+  "preflightNoEligibleFiles": { "message": "Preflight: all selected images are empty, exceed the size limit, or have an invalid type." },
+  "emptyFile": { "message": "The image file is empty" },
+  "skipCurrent": { "message": "Skip this image" },
+  "uploadSkipped": { "message": "Skipped; not uploaded" },
+  "reuseDuplicateConfirm": { "message": "This exact image was uploaded before. Reuse its previous URL? Choose No to upload it again." },
+  "reusedExistingUrl": { "message": "Reused the previous image URL" },
+  "checkLink": { "message": "Check link" },
+  "checkingLink": { "message": "Loading image link…" },
+  "linkReachable": { "message": "Link is reachable" },
+  "linkUnavailable": { "message": "Could not load; it may be expired, restricted, or blocked by the host" },
+  "linkCheckTimedOut": { "message": "Check timed out; link status is unknown" },
   "aboutHeading": {
     "message": "About & Support"
   },

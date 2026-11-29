@@ -1,6 +1,6 @@
 # 隱私權政策 / Privacy Policy
 
-最後更新:2026-11-21
+最後更新:2026-11-29
 
 本擴充功能(以下稱「本工具」)由 Sid-1996 開發。這份政策說明本工具會接觸到哪些資料、如何使用,以及資料會去哪裡。
 
@@ -13,12 +13,14 @@
 | 資料 | 用途 | 保存位置 | 保存期間 |
 | --- | --- | --- | --- |
 | 你貼上或拖曳的圖片檔 | 上傳到圖床以取得網址 | 只在記憶體中讀取,用完即釋放 | 直到視窗關閉或上傳完成 |
-| 上傳後的網址、檔名、時間 | 讓你知道產生過哪些連結 | 瀏覽器 `chrome.storage.local`(本機) | 最多 200 筆,可自行清除 |
+| 上傳後的網址、檔名、時間與圖片分塊雜湊 | 管理連結、比對重複圖片(只保存雜湊,不保存圖片內容) | 瀏覽器 `chrome.storage.local`(本機) | 最多 200 筆,可自行清除 |
 | ImgLink API Key(選填) | 呼叫 ImgLink API | 瀏覽器 `chrome.storage.local`,僅背景程式使用 | 直到你按「清除 Key」 |
 | 攔截範圍(伺服器 / 頻道 ID 與名稱) | 判斷哪些頻道要攔截圖片 | 瀏覽器 `chrome.storage.local` | 直到你修改或移除規則 |
 | 目前分頁的網址與標題 | 在彈出視窗顯示目前頻道並判斷範圍 | 只在記憶體中使用,不寫入儲存 | 切換分頁時 |
 
 本工具**不會**讀取你的 Discord/Stoat 帳號資訊、訊息內容或瀏覽紀錄,也不會把上述資料回傳給開發者。
+
+若你在選項頁手動檢查上傳紀錄中的連結,瀏覽器會向該圖片網址發出圖片載入請求。檢查結果只能說明瀏覽器當下能否載入,失敗不一定代表圖片已刪除。
 
 ## 第三方服務
 
@@ -56,8 +58,9 @@ Sid-1996 — https://github.com/Sid-1996
 This extension is developed by Sid-1996. It has **no server of its own** and does not collect, analyze, or sell your personal data. There are no ads or trackers.
 
 - **Images** are read locally only and uploaded, after your confirmation, to the image host you choose (Uguu or ImgLink). Anyone with the resulting URL can view the image.
-- **Upload history** (URL, filename, timestamp), **scope rules**, and an optional **ImgLink API Key** are stored only in your browser's `chrome.storage.local`. The API Key is used by the background script and is never sent to Discord. You can clear all of them in the options page.
+- **Upload history** (URL, filename, timestamp, and a chunked image hash used to detect duplicate files), **scope rules**, and an optional **ImgLink API Key** are stored only in your browser's `chrome.storage.local`. The hash does not contain the image itself and is not sent to either image host. The API Key is used by the background script and is never sent to Discord. You can clear all of them in the options page.
 - The current tab URL/title is used in memory only to detect the active Discord or Stoat channel.
+- Manually checking a history link loads that image from its host. A failed check does not prove the image was deleted.
 - We never read your Discord or Stoat account data, message content, or browsing history, and we never send your data back to the developer.
 - Permissions: `storage` for local settings; Discord/Stoat/Uguu/ImgLink host access for the features described above.
 - Contact: https://github.com/Sid-1996

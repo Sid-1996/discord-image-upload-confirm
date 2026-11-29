@@ -20,6 +20,7 @@
   const isStoatEditor = (el) => !!el.closest(".cm-editor");
 
   let modal = null; // 目前開啟的確認視窗
+  let extensionContextInvalid = false;
 
   // ---------- 小工具 ----------
   const el = (tag, props = {}, ...kids) => {
@@ -45,11 +46,27 @@
   const fmtSize = (n) =>
     n < 1024 * 1024 ? `${(n / 1024).toFixed(0)} KB` : `${(n / 1024 / 1024).toFixed(2)} MB`;
 
+  async function fingerprintFile(file) {
+    const chunkSize = 1024 * 1024;
+    const chunks = [];
+    for (let offset = 0; offset < file.size; offset += chunkSize) {
+      const bytes = await file.slice(offset, Math.min(offset + chunkSize, file.size)).arrayBuffer();
+      chunks.push(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)));
+    }
+    const prefix = new TextEncoder().encode(`sha256-chunks-v1:${file.size}:`);
+    const material = new Uint8Array(prefix.length + chunks.length * 32);
+    material.set(prefix);
+    chunks.forEach((chunk, index) => material.set(chunk, prefix.length + index * 32));
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", material));
+    return `sha256-chunks-v1:${[...digest].map((byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+  }
+
   async function loadSettings() {
     try {
       const { settings } = await chrome.storage.local.get("settings");
       return { ...DEFAULT_SETTINGS, ...(settings || {}) };
-    } catch {
+    } catch (error) {
+      handleExtensionContextError(error);
       return { ...DEFAULT_SETTINGS };
     }
   }
@@ -145,38 +162,105 @@
     button:disabled { opacity: .45; cursor: not-allowed; }
     .cancel { background: #4e5058; } .cancel:hover:not(:disabled) { background: #6d6f78; }
     .go { background: #5865f2; } .go:hover:not(:disabled) { background: #4752c4; }
+    .retryOther { margin-top: 6px; padding: 5px 9px; background: #3ba55d; font-size: 12px; }
+    .retryOther:hover:not(:disabled) { background: #2d7d46; }
+    .skipCurrent { margin-top: 6px; margin-right: 6px; padding: 5px 9px; background: #5865f2; font-size: 12px; }
     .cancel:focus-visible, .go:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   `;
 
   // ---------- 自動上傳時的「運行中」提示 ----------
   let toastHost = null;
   let toastEl = null;
+  let toastCancelBtn = null;
+  let toastSkipBtn = null;
   let toastTimer = null;
-  function showToast(text, dismissMs = 4000) {
+  function clearToast() {
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = null;
+    toastHost?.remove();
+    toastHost = null;
+    toastEl = null;
+    toastCancelBtn = null;
+    toastSkipBtn = null;
+  }
+
+  function handleExtensionContextError(error) {
+    if (!/extension context invalidated/i.test(error?.message || String(error))) return false;
+    if (extensionContextInvalid) return true;
+    extensionContextInvalid = true;
+    modal?.close?.();
+    clearToast();
+    showToast(t("extensionContextReloaded"), 10000);
+    return true;
+  }
+
+  async function sendRuntimeMessage(message) {
+    try {
+      return await chrome.runtime.sendMessage(message);
+    } catch (error) {
+      handleExtensionContextError(error);
+      throw error;
+    }
+  }
+
+  function safeExtensionCall(callback) {
+    try {
+      Promise.resolve(callback()).catch(handleExtensionContextError);
+    } catch (error) {
+      handleExtensionContextError(error);
+    }
+  }
+
+  function showToast(text, dismissMs = 4000, onCancel = null, onSkip = null) {
     if (!toastHost) {
       toastHost = document.createElement("div");
-      toastHost.style.cssText =
-        "all:initial;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;pointer-events:none;";
+      toastHost.style.cssText = "all:initial;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;";
       toastEl = document.createElement("div");
-      toastEl.className = "toast";
+      toastEl.style.cssText = "display:flex;align-items:center;gap:12px;max-width:86vw;padding:10px 16px;border-radius:10px;background:rgba(32,32,36,.97);color:#f2f3f5;font:14px/1.4 'Segoe UI','Microsoft JhengHei',sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);";
+      const message = document.createElement("span");
+      message.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+      message.dataset.role = "message";
+      toastEl.append(message);
       toastHost.append(toastEl);
       document.documentElement.append(toastHost);
     }
-    toastEl.textContent = text;
+    toastEl.querySelector('[data-role="message"]').textContent = text;
+    toastHost.style.pointerEvents = onCancel ? "auto" : "none";
+    if (toastCancelBtn) toastCancelBtn.remove();
+    if (toastSkipBtn) toastSkipBtn.remove();
+    toastCancelBtn = null;
+    toastSkipBtn = null;
+    toastHost.style.pointerEvents = onCancel || onSkip ? "auto" : "none";
+    if (onCancel) {
+      toastCancelBtn = document.createElement("button");
+      toastCancelBtn.type = "button";
+      toastCancelBtn.textContent = t("cancelUpload");
+      toastCancelBtn.style.cssText = "flex:none;border:0;border-radius:6px;padding:6px 10px;background:#4e5058;color:#fff;font:inherit;cursor:pointer;";
+      toastCancelBtn.addEventListener("click", onCancel, { once: true });
+      toastEl.append(toastCancelBtn);
+    }
+    if (onSkip) {
+      toastSkipBtn = document.createElement("button");
+      toastSkipBtn.type = "button";
+      toastSkipBtn.textContent = t("skipCurrent");
+      toastSkipBtn.style.cssText = "flex:none;border:0;border-radius:6px;padding:6px 10px;background:#5865f2;color:#fff;font:inherit;cursor:pointer;";
+      toastSkipBtn.addEventListener("click", onSkip, { once: true });
+      toastEl.append(toastSkipBtn);
+    }
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastHost.remove();
-      toastHost = null;
-      toastEl = null;
-      toastTimer = null;
-    }, dismissMs);
+    toastTimer = Number.isFinite(dismissMs) ? setTimeout(clearToast, dismissMs) : null;
   }
 
   // ---------- 確認視窗 ----------
   async function openModal(files, editor) {
     const settings = await loadSettings();
+    if (extensionContextInvalid) return;
     const items = [];
     let busy = false;
+    let cancelled = false;
+    let activeRequestId = null;
+    let currentItem = null;
+    let skipRequested = false;
 
     const host = document.createElement("div");
     host.style.cssText = "all:initial;position:fixed;inset:0;z-index:2147483647;";
@@ -209,9 +293,7 @@
     const select = el("select", {
       onchange: () => {
         // 合併寫回,保留 autoConfirm(勾選框會更新 storage 上的完整 settings)
-        chrome.storage.local
-          .set({ settings: { ...settings, choice: select.value } })
-          .catch(() => {});
+        safeExtensionCall(() => chrome.storage.local.set({ settings: { ...settings, choice: select.value } }));
         updateHint();
       },
     });
@@ -227,20 +309,56 @@
     const autoConfirmCb = el("input", {
       type: "checkbox",
       onchange: () => {
-        chrome.storage.local
-          .set({
+        safeExtensionCall(() => chrome.storage.local.set({
             settings: {
               ...settings,
               autoConfirm: autoConfirmCb.checked,
               choice: select.value,
             },
-          })
-          .catch(() => {});
+          }));
       },
     });
     autoConfirmCb.checked = settings.autoConfirm === true;
 
-    const cancelBtn = el("button", { class: "cancel", text: t("cancelUpload"), onclick: () => !busy && close() });
+    function cancelUpload() {
+      cancelled = true;
+      if (activeRequestId) {
+        safeExtensionCall(() => chrome.runtime.sendMessage({ type: "cancelUpload", requestId: activeRequestId }));
+      }
+      clearToast();
+      close();
+    }
+
+    function skipCurrent() {
+      if (!busy || !currentItem) return;
+      skipRequested = true;
+      if (activeRequestId) {
+        safeExtensionCall(() => chrome.runtime.sendMessage({
+          type: "cancelUpload",
+          requestId: activeRequestId,
+          reason: "skip",
+        }));
+      }
+    }
+
+    function markSkipped(item) {
+      item.failed = false;
+      item.status.className = "status";
+      item.status.textContent = t("uploadSkipped");
+      item.skipBtn.hidden = true;
+      item.retryOtherBtn.hidden = true;
+      currentItem = null;
+      skipRequested = false;
+    }
+
+    const cancelBtn = el("button", {
+      class: "cancel",
+      text: t("cancelUpload"),
+      onclick: () => {
+        if (busy) cancelUpload();
+        else close();
+      },
+    });
     const goBtn = el("button", { class: "go", onclick: () => upload() });
 
     const card = el(
@@ -278,7 +396,11 @@
         [String(n)]
       );
       goBtn.disabled = busy || n === 0;
-      cancelBtn.disabled = busy;
+      cancelBtn.disabled = false;
+      items.forEach((item) => {
+        item.checkbox.disabled = busy && !item.done;
+        if (item.retryOtherBtn) item.retryOtherBtn.disabled = busy;
+      });
     }
 
     function addFiles(newFiles) {
@@ -286,8 +408,34 @@
         const url = URL.createObjectURL(file);
         const checkbox = el("input", { type: "checkbox", checked: true, onchange: refresh });
         const status = el("div", { class: "status" });
+        const skipBtn = el("button", {
+          type: "button",
+          class: "skipCurrent",
+          text: t("skipCurrent"),
+          hidden: true,
+          onclick: (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            skipCurrent();
+          },
+        });
+        const retryOtherBtn = el("button", {
+          type: "button",
+          class: "retryOther",
+          text: t("retryOtherHost"),
+          hidden: true,
+          onclick: async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (busy) return;
+            select.value = select.value === "uguu" ? "imglink" : "uguu";
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+            checkbox.checked = true;
+            await upload(false, [item]);
+          },
+        });
         const row = el(
-          "label",
+          "div",
           { class: "item" },
           checkbox,
           el("img", { src: url, alt: "" }),
@@ -296,54 +444,230 @@
             { class: "info" },
             el("div", { class: "name", text: file.name || t("defaultImageName"), title: file.name }),
             el("div", { class: "meta", text: `${file.type} · ${fmtSize(file.size)}` }),
-            status
+            status,
+            skipBtn,
+            retryOtherBtn
           )
         );
         list.append(row);
-        items.push({ file, url, checkbox, status, row, done: false, failed: false });
+        const item = { file, url, checkbox, status, row, retryOtherBtn, skipBtn, done: false, failed: false };
+        items.push(item);
       }
       refresh();
     }
 
-    async function upload(toast) {
+    async function upload(toast, selectedItems = null) {
+      if (busy) return;
+      const sel = selectedItems || items.filter((i) => !i.done && i.checkbox.checked);
+      if (!sel.length) return;
+      const [target, time] = select.value.split(":");
+      const okUrls = [];
       busy = true;
       note.textContent = "";
       refresh();
-      const sel = items.filter((i) => !i.done && i.checkbox.checked);
-      const [target, time] = select.value.split(":");
-      const okUrls = [];
-      if (toast) showToast(t("autoUploadToast", [String(sel.length)]));
+      if (toast) showToast(t("autoUploadToast", [String(sel.length)]), Infinity, cancelUpload);
 
+      const eligible = [];
       for (const it of sel) {
-        it.checkbox.disabled = true;
-        it.status.className = "status";
-        it.status.textContent = t("uploading");
+        if (it.file.size > MAX_BYTES || it.file.size === 0 || !it.file.type.startsWith("image/")) {
+          it.failed = true;
+          it.checkbox.disabled = true;
+          it.status.className = "status err";
+          it.status.textContent = it.file.size > MAX_BYTES
+            ? t("fileTooLarge")
+            : it.file.size === 0 ? t("emptyFile") : t("imageOnly");
+          it.retryOtherBtn.hidden = true;
+        } else {
+          eligible.push(it);
+        }
+      }
+      if (!eligible.length) {
+        busy = false;
+        refresh();
+        if (toast) showToast(t("preflightNoEligibleFiles"), 7000);
+        else note.textContent = t("preflightNoEligibleFiles");
+        return;
+      }
+
+      if (target === "imglink") {
         try {
-          if (it.file.size > MAX_BYTES) throw new Error(t("fileTooLarge"));
-          const dataUrl = await toDataUrl(it.file);
-          const resp = await chrome.runtime.sendMessage({
-            type: "upload",
-            dataUrl,
-            name: it.file.name,
-            target,
-            time,
+          const { imglinkKey } = await chrome.storage.local.get("imglinkKey");
+          if (cancelled) { busy = false; return; }
+          if (typeof imglinkKey !== "string" || !imglinkKey.trim()) {
+            eligible.forEach((it) => {
+              it.failed = true;
+              it.status.className = "status err";
+              it.status.textContent = t("needImglinkKey");
+              it.retryOtherBtn.hidden = !!toast;
+            });
+            busy = false;
+            refresh();
+            if (toast) showToast(t("needImglinkKey"), 8000);
+            else note.textContent = t("preflightKeyRequired");
+            return;
+          }
+        } catch (error) {
+          handleExtensionContextError(error);
+          if (extensionContextInvalid) { busy = false; return; }
+          eligible.forEach((it) => {
+            it.failed = true;
+            it.status.className = "status err";
+            it.status.textContent = t("extensionCommunicationError");
           });
-          if (!resp?.ok) throw new Error(resp?.error || t("unknownError"));
+          busy = false;
+          refresh();
+          if (toast) showToast(t("extensionCommunicationError"), 8000);
+          return;
+        }
+      }
+
+      for (const it of eligible) {
+        if (cancelled) break;
+        currentItem = it;
+        skipRequested = false;
+        it.failed = false;
+        it.checkbox.disabled = true;
+        it.retryOtherBtn.hidden = true;
+        it.skipBtn.hidden = !!toast;
+        it.status.className = "status";
+        try {
+          it.status.textContent = t("readingImage");
+          if (toast) showToast(t("readingImage"), Infinity, cancelUpload, skipCurrent);
+          try {
+            it.fingerprint = await fingerprintFile(it.file);
+          } catch (e) {
+            console.warn("[upload] 圖片指紋計算失敗,略過重複檢查", e);
+          }
+          if (cancelled) break;
+          if (skipRequested) {
+            markSkipped(it);
+            continue;
+          }
+
+          if (it.fingerprint) {
+            let history = [];
+            try {
+              const stored = await chrome.storage.local.get("history");
+              history = stored.history;
+            } catch (e) {
+              handleExtensionContextError(e);
+              if (extensionContextInvalid) break;
+              console.warn("[upload] 讀取歷史失敗,略過重複檢查", e);
+            }
+            if (cancelled) break;
+            if (skipRequested) {
+              markSkipped(it);
+              continue;
+            }
+            const duplicate = Array.isArray(history) && history.find((entry) => {
+              if (entry?.fingerprint !== it.fingerprint || typeof entry.url !== "string") return false;
+              try { return new URL(entry.url).protocol === "https:"; } catch { return false; }
+            });
+            if (duplicate) {
+              const shouldReuse = confirm(t("reuseDuplicateConfirm"));
+              if (shouldReuse) {
+                it.done = true;
+                it.failed = false;
+                okUrls.push(duplicate.url);
+                it.status.className = "status ok";
+                it.status.textContent = t("reusedExistingUrl");
+                it.skipBtn.hidden = true;
+                currentItem = null;
+                if (toast) showToast(t("reusedExistingUrl"), Infinity, cancelUpload, skipCurrent);
+                continue;
+              }
+            }
+          }
+
+          const dataUrl = await toDataUrl(it.file);
+          if (cancelled) break;
+          if (skipRequested) {
+            markSkipped(it);
+            continue;
+          }
+          activeRequestId = crypto.randomUUID();
+          const targetName = t(target === "imglink" ? "optImglink" : "optUguu");
+          const uploadStartedAt = Date.now();
+          const updateElapsed = () => {
+            const seconds = Math.floor((Date.now() - uploadStartedAt) / 1000);
+            it.status.textContent = t("uploadElapsed", [targetName, String(seconds)]);
+            if (toast) showToast(t("uploadElapsed", [targetName, String(seconds)]), Infinity, cancelUpload, skipCurrent);
+          };
+          updateElapsed();
+          const elapsedTimer = setInterval(updateElapsed, 1000);
+          let resp;
+          try {
+            resp = await sendRuntimeMessage({
+              type: "upload",
+              requestId: activeRequestId,
+              dataUrl,
+              name: it.file.name,
+              target,
+              time,
+              fingerprint: it.fingerprint,
+            });
+          } catch (e) {
+            throw new Error(`${t("extensionCommunicationError")}: ${e?.message || e}`);
+          } finally {
+            clearInterval(elapsedTimer);
+          }
+          activeRequestId = null;
+          if (cancelled) {
+            if (resp?.ok) {
+              it.done = true;
+              okUrls.push(resp.url);
+            }
+            break;
+          }
+          if (!resp?.ok) {
+            if (skipRequested || resp?.errorCode === "skip") {
+              markSkipped(it);
+              continue;
+            }
+            const codeMessage = {
+              timeout: "uploadTimeout",
+              network: "uploadNetworkError",
+              response: "uploadResponseError",
+              cancelled: "uploadCancelled",
+            }[resp?.errorCode];
+            throw new Error(codeMessage ? t(codeMessage) : (resp?.error || t("unknownError")));
+          }
           it.done = true;
           it.failed = false;
           okUrls.push(resp.url);
-          if (toast) showToast(t("autoUploadToast", [String(sel.length - okUrls.length)]));
+          if (toast) showToast(t("autoUploadToast", [String(eligible.length - okUrls.length)]), Infinity, cancelUpload);
           it.status.className = "status ok";
           it.status.textContent = t("uploaded");
+          it.skipBtn.hidden = true;
+          currentItem = null;
         } catch (e) {
+          activeRequestId = null;
+          if (extensionContextInvalid) break;
+          if (cancelled) break;
+          if (skipRequested) {
+            markSkipped(it);
+            continue;
+          }
           it.failed = true;
-          it.checkbox.disabled = false;
           it.status.className = "status err";
           it.status.textContent = "✗ " + (e?.message || e);
+          it.retryOtherBtn.hidden = true;
+          if (!toast) it.retryOtherBtn.hidden = false;
+          it.skipBtn.hidden = true;
+          currentItem = null;
         }
       }
 
       busy = false;
+      currentItem = null;
+      if (toastSkipBtn) toastSkipBtn.remove();
+      if (cancelled) {
+        if (okUrls.length) {
+          const inserted = await insertText(editor, okUrls.join(" "));
+          if (!inserted) alert(t("insertFailed"));
+        }
+        return;
+      }
       for (const it of items.filter((i) => i.done)) {
         URL.revokeObjectURL(it.url);
         it.row.remove();
@@ -352,9 +676,14 @@
 
       const allDone = items.length === 0;
       const failedN = sel.filter((i) => i.failed).length;
+      const skippedN = sel.filter((i) => i.status.textContent === t("uploadSkipped")).length;
       if (toast) {
         if (allDone && okUrls.length > 0) showToast(t("autoUploadDone", [String(okUrls.length)]), 5000);
-        else if (failedN > 0) showToast(t("autoUploadFailed", [String(failedN)]), 5000);
+        else if (failedN > 0) {
+          const firstFailure = sel.find((it) => it.failed);
+          const detail = firstFailure?.status.textContent;
+          showToast(`${t("autoUploadFailed", [String(failedN)])}${detail ? `: ${detail}` : ""}`, 8000);
+        } else if (skippedN > 0) showToast(t("autoUploadSkipped", [String(skippedN)]), 5000);
       }
       if (allDone) close(); // 先關閉視窗,再把焦點交還輸入框後插入網址
       else refresh();
@@ -386,12 +715,12 @@
       box?.focus();
     }
 
+    modal = { addFiles, close };
+
     document.addEventListener("keydown", onKey, true);
     document.documentElement.append(host);
     addFiles(files);
     cancelBtn.focus(); // 預設焦點在「取消」,避免手滑按 Enter 就上傳
-
-    modal = { addFiles };
 
     // 跳過確認視窗:直接上傳,沿用 storage 裡記錄的選擇
     if (settings.autoConfirm) {
@@ -421,7 +750,8 @@
       .then(({ scope: s }) => {
         scope = normalizeScope(s);
       })
-      .catch(() => {
+      .catch((error) => {
+        handleExtensionContextError(error);
         scope = { ...DEFAULT_SCOPE };
       });
   }
@@ -468,9 +798,13 @@
   }
 
   loadScope();
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && changes.scope) scope = normalizeScope(changes.scope.newValue);
-  });
+  try {
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area === "local" && changes.scope) scope = normalizeScope(changes.scope.newValue);
+    });
+  } catch (error) {
+    handleExtensionContextError(error);
+  }
 
   // ---------- 攔截 ----------
   const pickImages = (dt) => [...(dt?.files || [])].filter((f) => f.type.startsWith("image/"));
@@ -480,6 +814,7 @@
     findEditor();
 
   function intercept(e, dt) {
+    if (extensionContextInvalid) return;
     if (!inScope()) return; // 不在攔截範圍內:完全交給 Discord 處理
     const imgs = pickImages(dt);
     if (!imgs.length) return;

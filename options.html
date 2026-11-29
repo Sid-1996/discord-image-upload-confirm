@@ -27,6 +27,19 @@
     #rules .info { flex: 1; min-width: 0; word-break: break-all; font-size: 13px; }
     #rules .id { color: #888; font-size: 12px; }
     #empty { color: #888; font-size: 13px; margin-top: 10px; }
+    .historyFilters { display: grid; grid-template-columns: minmax(180px, 1fr) 140px 120px; gap: 8px; margin-top: 12px; }
+    .historyFilters input, .historyFilters select { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; }
+    #historyList { list-style: none; margin: 12px 0 0; padding: 0; }
+    #historyList li { display: flex; align-items: center; gap: 10px; padding: 10px; margin-bottom: 8px; background: #fff; border: 1px solid #e0e0e0; border-radius: 6px; }
+    #historyList .historyInfo { flex: 1; min-width: 0; }
+    #historyList .historyName { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #historyList .historyUrl { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+    #historyList .historyMeta { color: #777; font-size: 12px; }
+    #historyList .historyCheckResult { min-height: 18px; font-size: 12px; }
+    .historyActions { display: flex; gap: 6px; flex: none; }
+    .historyActions button { padding: 5px 9px; font-size: 12px; }
+    #historyEmpty { color: #888; font-size: 13px; margin-top: 12px; }
+    @media (max-width: 560px) { .historyFilters { grid-template-columns: 1fr; } #historyList li { align-items: flex-start; flex-wrap: wrap; } .historyActions { margin-left: auto; } }
     .sponsors { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .sponsor { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid #ddd; border-radius: 8px; background: #fff; color: #222; text-decoration: none; font-size: 13px; }
     .sponsor:hover { background: #f0f2ff; border-color: #b8c0ff; }
@@ -116,6 +129,29 @@
       <button id="clear" class="secondary" data-i18n="clearKey">清除 Key</button>
     </div>
     <div class="msg" id="status"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="historyHeading">上傳紀錄</h2>
+    <div class="historyFilters">
+      <input id="historySearch" type="search" data-i18n-placeholder="historySearchPlaceholder" placeholder="搜尋檔名或網址" />
+      <select id="historyTarget" aria-label="Filter by image host">
+        <option value="all" data-i18n="historyAllHosts">所有圖床</option>
+        <option value="uguu">Uguu</option>
+        <option value="imglink">ImgLink</option>
+      </select>
+      <select id="historyDate" aria-label="Filter by date">
+        <option value="all" data-i18n="historyAnyDate">所有日期</option>
+        <option value="7" data-i18n="historyLast7Days">最近 7 天</option>
+        <option value="30" data-i18n="historyLast30Days">最近 30 天</option>
+      </select>
+    </div>
+    <div class="row">
+      <button id="clearHistory" class="secondary" data-i18n="clearHistory">清除全部紀錄</button>
+    </div>
+    <ul id="historyList"></ul>
+    <div id="historyEmpty" data-i18n="historyEmpty">沒有符合條件的上傳紀錄。</div>
+    <div class="msg" id="historyMsg" aria-live="polite"></div>
   </div>
 
   <div class="card">

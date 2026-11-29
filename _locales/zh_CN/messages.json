@@ -50,6 +50,7 @@
       }
     }
   },
+  "autoUploadSkipped": { "message": "已跳过 $count$ 张图片", "placeholders": { "count": { "content": "$1", "example": "1" } } },
   "modeAll": {
     "message": "整个 Discord / Stoat 都拦截"
   },
@@ -338,6 +339,29 @@
   "uploading": {
     "message": "上传中…"
   },
+  "readingImage": {
+    "message": "正在读取图片…"
+  },
+  "uploadElapsed": {
+    "message": "正在发送至 $target$，等待图床响应（$seconds$ 秒）…",
+    "placeholders": {
+      "target": { "content": "$1", "example": "Uguu" },
+      "seconds": { "content": "$2", "example": "12" }
+    }
+  },
+  "uploadNetworkError": {
+    "message": "连接失败，请检查网络或图床服务状态"
+  },
+  "uploadResponseError": {
+    "message": "图床已响应，但返回内容中找不到图片网址"
+  },
+  "retryOtherHost": {
+    "message": "改用另一个图床重试"
+  },
+  "extensionCommunicationError": {
+    "message": "无法取得扩展程序后台服务响应"
+  },
+  "extensionContextReloaded": { "message": "扩展程序已重新加载，请刷新此页面后再使用上传功能。" },
   "fileTooLarge": {
     "message": "文件超过 200MB"
   },
@@ -362,6 +386,35 @@
   "unknownTarget": {
     "message": "未知的上传目标"
   },
+  "historyHeading": { "message": "上传记录" },
+  "historySearchPlaceholder": { "message": "搜索文件名或网址" },
+  "historyAllHosts": { "message": "所有图床" },
+  "historyAnyDate": { "message": "所有日期" },
+  "historyLast7Days": { "message": "最近 7 天" },
+  "historyLast30Days": { "message": "最近 30 天" },
+  "historyHostFilter": { "message": "按图床筛选" },
+  "historyDateFilter": { "message": "按日期筛选" },
+  "clearHistory": { "message": "清除全部记录" },
+  "historyEmpty": { "message": "没有符合条件的上传记录。" },
+  "copyUrl": { "message": "复制网址" },
+  "historyCopied": { "message": "已复制图片网址" },
+  "historyCopyFailed": { "message": "复制失败，请手动选择网址复制" },
+  "historyEntryRemoved": { "message": "已删除这条记录" },
+  "confirmClearHistory": { "message": "确定要清除全部上传记录吗？" },
+  "historyCleared": { "message": "已清除全部上传记录" },
+  "unknownDate": { "message": "日期未知" },
+  "preflightKeyRequired": { "message": "开始前检查：请先设置 ImgLink API Key，或改用 Uguu。" },
+  "preflightNoEligibleFiles": { "message": "检查完成：所选图片都超过大小限制、没有内容或格式无效。" },
+  "emptyFile": { "message": "图片文件没有内容" },
+  "skipCurrent": { "message": "跳过这张" },
+  "uploadSkipped": { "message": "已跳过，未上传" },
+  "reuseDuplicateConfirm": { "message": "找到完全相同的已上传图片。要重用之前的网址吗？选“否”会重新上传。" },
+  "reusedExistingUrl": { "message": "已重用之前的图片网址" },
+  "checkLink": { "message": "检查链接" },
+  "checkingLink": { "message": "正在加载图片链接…" },
+  "linkReachable": { "message": "链接可加载" },
+  "linkUnavailable": { "message": "无法加载；可能已失效、受限或被图床拒绝" },
+  "linkCheckTimedOut": { "message": "检查超时；目前无法确认链接状态" },
   "aboutHeading": {
     "message": "关于作者与赞助"
   },

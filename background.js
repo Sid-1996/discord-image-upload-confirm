@@ -5,22 +5,32 @@ importScripts("i18n.js");
 
 const TIMEOUT_MS = 120000;
 const HISTORY_LIMIT = 200;
+const activeUploads = new Map();
+
+function uploadError(message, code) {
+  const error = new Error(message);
+  error.code = code;
+  return error;
+}
 
 const ENDPOINTS = {
   uguu: "https://uguu.se/upload",
   imglink: "https://imglink.cc/api/v1/upload",
 };
 
-async function fetchWithTimeout(url, options) {
-  const ctrl = new AbortController();
+async function fetchWithTimeout(url, options, ctrl) {
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
     const r = await fetch(url, { ...options, signal: ctrl.signal });
     const text = (await r.text()).trim();
     return { r, text };
   } catch (e) {
-    if (e.name === "AbortError") throw new Error(t("uploadTimeout"));
-    throw e;
+    if (e.name === "AbortError") {
+      if (ctrl.signal.reason === "cancelled") throw uploadError(t("uploadCancelled"), "cancelled");
+      if (ctrl.signal.reason === "skip") throw uploadError(t("uploadSkipped"), "skip");
+      throw uploadError(t("uploadTimeout"), "timeout");
+    }
+    throw uploadError(e?.message || t("uploadNetworkError"), "network");
   } finally {
     clearTimeout(timer);
   }
@@ -36,19 +46,21 @@ const tryJson = (text) => {
 const isUrl = (s) => typeof s === "string" && s.startsWith("https://");
 
 // ---------- 各圖床 ----------
-async function uploadUguu(blob, name) {
+async function uploadUguu(blob, name, ctrl) {
   const form = new FormData();
   form.append("files[]", blob, name);
-  const { r, text } = await fetchWithTimeout(ENDPOINTS.uguu, { method: "POST", body: form });
+  const { r, text } = await fetchWithTimeout(ENDPOINTS.uguu, { method: "POST", body: form }, ctrl);
   const j = tryJson(text);
   const url = j?.files?.[0]?.url || (isUrl(text) ? text : null);
-  if (!r.ok || !isUrl(url)) throw new Error((j?.description || text).slice(0, 200) || `HTTP ${r.status}`);
+  if (!r.ok) throw uploadError(`HTTP ${r.status}: ${(j?.description || text).slice(0, 200)}`, "http");
+  if (!isUrl(url)) throw uploadError(t("uploadResponseError"), "response");
   return url;
 }
 
-async function uploadImglink(blob, name) {
-  const { imglinkKey } = await chrome.storage.local.get("imglinkKey");
-  if (!imglinkKey) throw new Error(t("needImglinkKey"));
+async function uploadImglink(blob, name, ctrl) {
+  const { imglinkKey: rawKey } = await chrome.storage.local.get("imglinkKey");
+  const imglinkKey = typeof rawKey === "string" ? rawKey.trim() : "";
+  if (!imglinkKey) throw uploadError(t("needImglinkKey"), "config");
 
   const form = new FormData();
   form.append("file", blob, name);
@@ -56,7 +68,7 @@ async function uploadImglink(blob, name) {
     method: "POST",
     headers: { "X-API-Key": imglinkKey },
     body: form,
-  });
+  }, ctrl);
   const j = tryJson(text);
   // 文件的回應格式不只一種,全部都容錯處理
   const url =
@@ -66,9 +78,8 @@ async function uploadImglink(blob, name) {
     j?.images?.[0]?.url ||
     j?.data?.images?.[0]?.url ||
     null;
-  if (!r.ok || !isUrl(url)) {
-    throw new Error((j?.error || j?.message || text).toString().slice(0, 200) || `HTTP ${r.status}`);
-  }
+  if (!r.ok) throw uploadError(`HTTP ${r.status}: ${(j?.error || j?.message || text).toString().slice(0, 200)}`, "http");
+  if (!isUrl(url)) throw uploadError(t("uploadResponseError"), "response");
   return url;
 }
 
@@ -83,7 +94,7 @@ async function saveHistory(entry) {
   }
 }
 
-async function upload({ dataUrl, name, target }) {
+async function upload({ dataUrl, name, target, fingerprint }, ctrl) {
   if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:image/")) {
     throw new Error(t("imageOnly"));
   }
@@ -92,10 +103,17 @@ async function upload({ dataUrl, name, target }) {
   const blob = await (await fetch(dataUrl)).blob();
   const fileName = name || "image.png";
 
-  const url =
-    target === "uguu" ? await uploadUguu(blob, fileName) : await uploadImglink(blob, fileName);
+  const url = target === "uguu"
+    ? await uploadUguu(blob, fileName, ctrl)
+    : await uploadImglink(blob, fileName, ctrl);
 
-  await saveHistory({ url, name: fileName, target, at: Date.now() });
+  await saveHistory({
+    url,
+    name: fileName,
+    target,
+    at: Date.now(),
+    ...(typeof fingerprint === "string" && /^sha256-chunks-v1:[a-f0-9]{64}$/.test(fingerprint) ? { fingerprint } : {}),
+  });
   return url;
 }
 
@@ -112,12 +130,32 @@ function isAllowedSenderUrl(url) {
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg?.type === "cancelUpload") {
+    if (sender.id === chrome.runtime.id && typeof msg.requestId === "string") {
+      activeUploads.get(msg.requestId)?.abort(msg.reason === "skip" ? "skip" : "cancelled");
+    }
+    sendResponse({ ok: true });
+    return;
+  }
   if (msg?.type !== "upload") return;
   if (sender.id !== chrome.runtime.id) return;
   if (!isAllowedSenderUrl(sender.url)) return;
 
-  upload(msg)
+  const requestId = msg.requestId;
+  const ctrl = new AbortController();
+  if (typeof requestId === "string") activeUploads.set(requestId, ctrl);
+  upload(msg, ctrl)
     .then((url) => sendResponse({ ok: true, url }))
-    .catch((e) => sendResponse({ ok: false, error: e?.message || String(e) }));
+    .catch((e) => sendResponse({
+      ok: false,
+      cancelled: ctrl.signal.reason === "cancelled",
+      errorCode: e?.code || "unknown",
+      error: e?.message || String(e),
+    }))
+    .finally(() => {
+      if (typeof requestId === "string" && activeUploads.get(requestId) === ctrl) {
+        activeUploads.delete(requestId);
+      }
+    });
   return true; // 非同步回應
 });
