@@ -1,8 +1,10 @@
-# Discord / Stoat 圖片轉網址（需確認）
+# Discord / Stoat 圖片上傳與轉網址擴充功能（Chrome / Edge）
 
 **README 語言：** 繁體中文 · [简体中文](README.zh-CN.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 這是一款 Chrome / Edge 擴充功能，可在 Discord 或 Stoat 網頁版把貼上或拖曳的圖片上傳到 Uguu 或 ImgLink，再將圖片網址插入訊息輸入框。圖片會傳到你選擇的第三方圖床；平台收到的是網址文字，不是圖片附件。
+
+如果你在 Discord 或 Stoat 網頁版無法直接傳送圖片、想把貼上的圖片轉成可分享連結，這個擴充功能會將圖片上傳到你選擇的圖床，再把網址放回訊息輸入框。它不是 Discord 機器人，也不會代替你傳送訊息。
 
 ## 功能
 

@@ -1,8 +1,10 @@
-# Discord / Stoat 画像リンクアップローダー（確認後にアップロード）
+# Discord / Stoat 画像アップロード・URL 変換拡張機能（Chrome / Edge）
 
 **README の言語：** [繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · 日本語 · [한국어](README.ko.md)
 
 Discord または Stoat のウェブ版で貼り付け・ドラッグした画像を Uguu または ImgLink にアップロードし、取得した URL をメッセージ入力欄に挿入する Chrome / Edge 拡張機能です。画像は選択した外部ホストに送信され、Discord / Stoat には画像添付ではなく URL のテキストが入力されます。
+
+Discord や Stoat で画像を直接アップロードできない場合や、貼り付けた画像を共有リンクに変換したい場合に使えます。選択した画像ホストへ画像を送り、URL を入力欄に戻します。Discord ボットではなく、メッセージを自動送信することもありません。
 
 ## 機能
 

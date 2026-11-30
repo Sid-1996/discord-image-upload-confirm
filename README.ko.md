@@ -1,8 +1,10 @@
-# Discord / Stoat 이미지 링크 업로더 (확인 후 업로드)
+# Discord / Stoat 이미지 업로드 링크 변환 확장 프로그램 (Chrome / Edge)
 
 **README 언어:** [繁體中文](README.md) · [简体中文](README.zh-CN.md) · [English](README.en.md) · [日本語](README.ja.md) · 한국어
 
 Discord 또는 Stoat 웹에서 붙여넣거나 끌어 놓은 이미지를 Uguu 또는 ImgLink에 업로드한 뒤, 생성된 URL을 메시지 입력란에 넣는 Chrome / Edge 확장 프로그램입니다. 이미지는 선택한 외부 호스트로 전송되며 Discord / Stoat에는 이미지 첨부 파일이 아닌 URL 텍스트가 입력됩니다.
+
+Discord나 Stoat에서 이미지를 직접 업로드할 수 없거나 붙여넣은 이미지를 공유 링크로 바꾸고 싶을 때 사용할 수 있습니다. 선택한 이미지 호스트로 이미지를 보낸 뒤 URL을 입력란에 넣습니다. Discord 봇이 아니며 메시지를 대신 전송하지 않습니다.
 
 ## 기능
 
