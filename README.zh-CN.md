@@ -2,6 +2,8 @@
 
 **README 语言：** [繁體中文](README.md) · 简体中文 · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+🌐 [项目网站与安装指南](https://sid-1996.github.io/discord-image-upload-confirm/zh-CN/)
+
 这是一个 Chrome / Edge 扩展，可在 Discord 或 Stoat 网页版中将粘贴或拖入的图片上传到 Uguu 或 ImgLink，再把图片网址插入消息输入框。图片会发送到你选择的第三方图床；平台收到的是网址文本，不是图片附件。
 
 如果你在 Discord 或 Stoat 网页版无法直接发送图片，或想把粘贴的图片转换为可分享链接，此扩展会将图片上传到你选择的图床，再把网址放回消息输入框。它不是 Discord 机器人，也不会替你发送消息。
