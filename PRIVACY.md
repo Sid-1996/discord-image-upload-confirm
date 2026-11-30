@@ -1,12 +1,12 @@
 # 隱私權政策 / Privacy Policy
 
-最後更新:2026-11-29
+最後更新:2026-11-30
 
 本擴充功能(以下稱「本工具」)由 Sid-1996 開發。這份政策說明本工具會接觸到哪些資料、如何使用,以及資料會去哪裡。
 
 ## 一句話總結
 
-你的圖片檔與 API Key 只在本機短暫讀取;圖片只會上傳到**你自己選擇**的第三方圖床。本工具沒有自己的伺服器,不會收集、分析或出售你的個人資料,也沒有廣告或追蹤。
+你的圖片檔與 API Key 只在本機短暫讀取;圖片只會上傳到**你自己選擇**的第三方圖床。Discord／Stoat 訊息中使用的是外部圖片網址,平台仍可能載入並快取預覽圖,也可能審核網址或預覽。本工具沒有自己的伺服器,不會收集、分析或出售你的個人資料,也沒有廣告或追蹤。
 
 ## 我們處理的資料
 
@@ -18,7 +18,7 @@
 | 攔截範圍(伺服器 / 頻道 ID 與名稱) | 判斷哪些頻道要攔截圖片 | 瀏覽器 `chrome.storage.local` | 直到你修改或移除規則 |
 | 目前分頁的網址與標題 | 在彈出視窗顯示目前頻道並判斷範圍 | 只在記憶體中使用,不寫入儲存 | 切換分頁時 |
 
-本工具**不會**讀取你的 Discord/Stoat 帳號資訊、訊息內容或瀏覽紀錄,也不會把上述資料回傳給開發者。
+本工具**不會**讀取你的 Discord/Stoat 帳號資訊、訊息內容或瀏覽紀錄,也不會把上述資料回傳給開發者。改用外部圖床網址代表圖片附件的上傳與保存路徑不同於直接上傳;部分使用者認為這在實務上可能較寬容,但不保證能避免平台審核、快取或帳號限制。
 
 若你在選項頁手動檢查上傳紀錄中的連結,瀏覽器會向該圖片網址發出圖片載入請求。檢查結果只能說明瀏覽器當下能否載入,失敗不一定代表圖片已刪除。
 
@@ -56,6 +56,8 @@ Sid-1996 — https://github.com/Sid-1996
 ## English (summary)
 
 This extension is developed by Sid-1996. It has **no server of its own** and does not collect, analyze, or sell your personal data. There are no ads or trackers.
+
+The extension uses an external image URL in the Discord / Stoat message instead of uploading the image as a platform attachment. The platform may still fetch and cache a preview, and may still review the URL or preview. This different storage and delivery path may be treated more leniently in some cases, but does not guarantee avoidance of review or account restrictions.
 
 - **Images** are read locally only and uploaded, after your confirmation, to the image host you choose (Uguu or ImgLink). Anyone with the resulting URL can view the image.
 - **Upload history** (URL, filename, timestamp, and a chunked image hash used to detect duplicate files), **scope rules**, and an optional **ImgLink API Key** are stored only in your browser's `chrome.storage.local`. The hash does not contain the image itself and is not sent to either image host. The API Key is used by the background script and is never sent to Discord. You can clear all of them in the options page.

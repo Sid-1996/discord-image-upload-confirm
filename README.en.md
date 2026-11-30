@@ -6,6 +6,10 @@
 
 A Chrome / Edge extension that uploads pasted or dropped images from Discord or Stoat web pages to Uguu or ImgLink, then inserts the resulting URL into the message composer. Images are sent to the third-party host you choose; Discord or Stoat receives a text URL, not an image attachment.
 
+## Why use an image URL?
+
+This project responds to users' concerns about strict AI/hash review of images uploaded directly to Discord, including false positives that may lead to account restrictions. With this extension, the third-party host stores the image and Discord receives an external image URL in the message. Discord may still fetch and cache the preview, and may still review the link or preview. Because the image is not uploaded as a direct attachment, this different delivery and storage path may be treated more leniently in practice, but it does not guarantee avoidance of review or restrictions.
+
 If you cannot upload an image directly in Discord or Stoat, or need to turn a pasted image into a shareable link, this extension sends it to your chosen image host and places the URL back in the composer. It is not a Discord bot and never sends the message for you.
 
 ## Features
