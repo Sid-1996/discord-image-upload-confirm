@@ -4,7 +4,7 @@
 
 🌐 [项目网站与安装指南](https://sid-1996.github.io/discord-image-upload-confirm/zh-CN/)
 
-这是一个 Chrome / Edge 扩展，可在 Discord 或 Stoat 网页版中将粘贴或拖入的图片上传到 Uguu 或 ImgLink，再把图片网址插入消息输入框。图片会发送到你选择的第三方图床；平台收到的是网址文本，不是图片附件。
+这是一个 Chrome / Edge 扩展，可在 Discord 或 Stoat 网页版中将粘贴或拖入的图片上传到 Uguu、Catbox、Litterbox 或 ImgLink，再把图片网址插入消息输入框。图片会发送到你选择的第三方图床；平台收到的是网址文本，不是图片附件。
 
 ## 为什么改用图片网址
 
@@ -28,7 +28,7 @@
 3. 选择“加载已解压的扩展程序”，并选取解压后包含 `manifest.json` 的文件夹。
 4. 刷新 Discord 或 Stoat 页面。
 
-使用 ImgLink 时，请在扩展的“详情 → 扩展程序选项”中设置自己的 API Key。Uguu 无需账号。
+使用 ImgLink 时，请在扩展的“详情 → 扩展程序选项”中设置自己的 API Key。Uguu、Catbox 与 Litterbox 无需账号。
 
 ## 使用方法
 
@@ -48,7 +48,7 @@
 
 图片会发送到你选择的第三方图床。任何获得图片网址的人都可能查看图片；图床也可能根据其政策删除文件。分块哈希仅保存在本地，用于识别相同图片，不包含图片内容。详情请见[隐私政策](PRIVACY.md)。
 
-本扩展与 Discord、Stoat、Uguu、ImgLink 均无隶属关系。请遵守所在社区规范和各服务条款。
+本扩展与 Discord、Stoat、Uguu、Catbox、Litterbox、ImgLink 均无隶属关系。请遵守所在社区规范和各服务条款。
 
 ## 开发与许可
 

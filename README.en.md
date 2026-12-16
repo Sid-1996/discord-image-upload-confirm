@@ -4,7 +4,7 @@
 
 🌐 [Project website and installation guide](https://sid-1996.github.io/discord-image-upload-confirm/en/)
 
-A Chrome / Edge extension that uploads pasted or dropped images from Discord or Stoat web pages to Uguu or ImgLink, then inserts the resulting URL into the message composer. Images are sent to the third-party host you choose; Discord or Stoat receives a text URL, not an image attachment.
+A Chrome / Edge extension that uploads pasted or dropped images from Discord or Stoat web pages to Uguu, Catbox, Litterbox, or ImgLink, then inserts the resulting URL into the message composer. Images are sent to the third-party host you choose; Discord or Stoat receives a text URL, not an image attachment.
 
 ## Why use an image URL?
 
@@ -28,7 +28,7 @@ If you cannot upload an image directly in Discord or Stoat, or need to turn a pa
 3. Select **Load unpacked** and choose the extracted folder containing `manifest.json`.
 4. Reload your Discord or Stoat tab.
 
-For ImgLink, add your API key under the extension's **Details → Extension options**. Uguu does not require an account.
+For ImgLink, add your API key under the extension's **Details → Extension options**. Uguu, Catbox, and Litterbox do not require an account.
 
 ## Usage
 
@@ -48,7 +48,7 @@ After an upload succeeds, the URL is inserted into the existing message composer
 
 Images are sent to the third-party host you select. Anyone with an image URL may be able to view it, and a host may remove files under its own policies. The chunked hash is stored locally to detect identical images; it does not contain the image itself. See the [privacy policy](PRIVACY.md) for details.
 
-This extension is not affiliated with Discord, Stoat, Uguu, or ImgLink. Follow your community rules and each service's terms.
+This extension is not affiliated with Discord, Stoat, Uguu, Catbox, Litterbox, or ImgLink. Follow your community rules and each service's terms.
 
 ## Development and license
 

@@ -4,7 +4,7 @@
 
 🌐 [專案網站與安裝指南](https://sid-1996.github.io/discord-image-upload-confirm/)
 
-這是一款 Chrome / Edge 擴充功能，可在 Discord 或 Stoat 網頁版把貼上或拖曳的圖片上傳到 Uguu 或 ImgLink，再將圖片網址插入訊息輸入框。圖片會傳到你選擇的第三方圖床；平台收到的是網址文字，不是圖片附件。
+這是一款 Chrome / Edge 擴充功能，可在 Discord 或 Stoat 網頁版把貼上或拖曳的圖片上傳到 Uguu、Catbox、Litterbox 或 ImgLink，再將圖片網址插入訊息輸入框。圖片會傳到你選擇的第三方圖床；平台收到的是網址文字，不是圖片附件。
 
 ## 為什麼改用圖片網址
 
@@ -28,7 +28,7 @@
 3. 選擇「載入未封裝項目」，並選取解壓縮後包含 `manifest.json` 的資料夾。
 4. 重新整理 Discord 或 Stoat 分頁。
 
-使用 ImgLink 時，請在擴充功能的「詳細資料 → 擴充功能選項」設定自己的 API Key。Uguu 不需要帳號。
+使用 ImgLink 時，請在擴充功能的「詳細資料 → 擴充功能選項」設定自己的 API Key。Uguu、Catbox 與 Litterbox 不需要帳號。
 
 ## 使用方式
 
@@ -48,7 +48,7 @@
 
 圖片會傳送到你所選擇的第三方圖床。任何取得圖片網址的人都可能檢視圖片；圖床也可能依其政策刪除檔案。分塊雜湊只保存在本機，用於偵測相同圖片，不包含圖片內容。詳情請見[隱私權政策](PRIVACY.md)。
 
-本擴充功能與 Discord、Stoat、Uguu、ImgLink 均無隸屬關係。請遵守所在社群規範與各服務條款。
+本擴充功能與 Discord、Stoat、Uguu、Catbox、Litterbox、ImgLink 均無隸屬關係。請遵守所在社群規範與各服務條款。
 
 ## 開發與授權
 
@@ -67,7 +67,7 @@
 
 1. 在你加入清單的頻道貼上或拖入圖片
 2. 圖片先被攔下,跳出確認視窗(可挑選要處理的圖片、要用的圖床)
-3. 確認後,檔案被傳到 Uguu 或 ImgLink,取得一個公開的 `https` 網址
+3. 確認後,檔案被傳到你選擇的圖床(Uguu、Catbox、Litterbox 或 ImgLink),取得一個公開的 `https` 網址
 4. 擴充功能把**那串網址插入原本的訊息輸入框**,例如:`https://uguu.se/dl/abcd.png`
 5. 你按 Enter 送出的其實是一則**文字訊息**,Discord 再把連結自動顯示成圖片預覽
 
@@ -80,12 +80,12 @@
 做法如下:
 
 1. 在你指定的頻道,由本工具先接住要貼上的圖片檔案
-2. 跳出確認視窗,確認後才把圖片上傳到第三方圖床(Uguu / ImgLink)
+2. 跳出確認視窗,確認後才把圖片上傳到第三方圖床(Uguu / Catbox / Litterbox / ImgLink)
 3. 把圖片的 **https 網址**插回訊息輸入框,由使用者自己按 Enter 送出
 
 Discord 或 Stoat 收到的是一般的文字訊息,其中的連結會由平台自動顯示成圖片預覽,因此不依賴附件上傳功能。
 
-本工具只是把原本就能手動完成的「先上傳到圖床、再貼上網址」流程自動化,並在上傳前加上確認步驟;它不修改 Discord / Stoat 的功能或伺服器設定。請依所在伺服器的規範與 Discord / Stoat 服務條款自行判斷是否適合使用。本擴充與 Discord、Stoat、Uguu、ImgLink 均無任何關係。
+本工具只是把原本就能手動完成的「先上傳到圖床、再貼上網址」流程自動化,並在上傳前加上確認步驟;它不修改 Discord / Stoat 的功能或伺服器設定。請依所在伺服器的規範與 Discord / Stoat 服務條款自行判斷是否適合使用。本擴充與 Discord、Stoat、Uguu、Catbox、Litterbox、ImgLink 均無任何關係。
 
 預設**只在你自己加入清單的頻道 / 伺服器**生效,Discord 與 Stoat 其他地方維持原本行為,不會被這個工具影響。
 
@@ -145,6 +145,8 @@ Discord 或 Stoat 收到的是一般的文字訊息,其中的連結會由平台�
 ## 圖床(把圖片變成網址的地方)
 
 - **Uguu**(官網:https://uguu.se):匿名,不需要帳號;臨時保存,保存時間由 Uguu 決定
+- **Catbox**(官網:https://catbox.moe):匿名,不需要帳號;**永久保存**,直到檔案被刪除或下架
+- **Litterbox**(官網:https://litterbox.catbox.moe):匿名,不需要帳號;**暫時保存** 1、12、24 或 72 小時(預設 72 小時),到期自動刪除
 - **ImgLink**(官網:https://imglink.cc):需要**自行註冊**帳號並建立 API Key,再貼到擴充功能的「選項」頁
   - 註冊:https://imglink.cc/register
   - 後台(建立 API Key):https://imglink.cc/dashboard
@@ -163,7 +165,7 @@ Discord 或 Stoat 收到的是一般的文字訊息,其中的連結會由平台�
 - 送出的是**圖床網址**,不是 Discord 附件;對方看到的圖片是從第三方圖床抓的
 - 圖床刪檔、過期,或任何一方關閉連結預覽時,對話裡只會看到一條網址
 - 選項頁的「上傳紀錄」可搜尋檔名或網址、依圖床與日期篩選、檢查連結、複製連結或刪除紀錄;最多保存 200 筆。連結檢查失敗不一定代表已過期,也可能是圖床拒絕載入
-- Discord 改版時,若網址沒有插入輸入框,請調整 `content.js` 頂端的 `EDITOR_SELECTOR`
+- Discord 改版時,若網址沒有插入輸入框,請調整 `content.js` 頂端的 `EDITORS` 選擇器
 - 若找不到輸入框或插入失敗,網址會改為複製到剪貼簿
 
 ## 作者與贊助
