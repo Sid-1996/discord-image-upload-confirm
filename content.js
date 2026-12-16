@@ -8,7 +8,15 @@
   const DISCORD_EDITOR_SELECTOR = '[role="textbox"][data-slate-editor="true"]';
   const STOAT_EDITOR_SELECTOR = '.cm-editor .cm-content';
   const EDITORS = [DISCORD_EDITOR_SELECTOR, STOAT_EDITOR_SELECTOR];
-  const DEFAULT_SETTINGS = { choice: "uguu", autoConfirm: false }; // "uguu" 或 "imglink"; autoConfirm=true → 直接上傳、不彈視窗
+  const DEFAULT_SETTINGS = { choice: "uguu", autoConfirm: false }; // choice 是圖床選項值(如 "uguu"、"litterbox:72h");autoConfirm=true → 直接上傳、不彈視窗
+  // 圖床選項:值可帶「:時間」(Litterbox 用)。陣列順序也是「改用另一個圖床」的輪替順序。
+  const HOST_OPTIONS = [
+    ["uguu", "optUguu"],
+    ["catbox", "optCatbox"],
+    ["litterbox:72h", "optLitterbox"],
+    ["imglink", "optImglink"],
+  ];
+  const HOST_LABEL_KEYS = { uguu: "optUguu", catbox: "optCatbox", litterbox: "optLitterbox", imglink: "optImglink" };
 
   const findEditor = () => {
     for (const sel of EDITORS) {
@@ -273,7 +281,8 @@
     const hint = el("div", { class: "hint" });
     const updateHint = () => {
       hint.replaceChildren();
-      if (select.value === "imglink") {
+      const hostName = select.value.split(":")[0];
+      if (hostName === "imglink") {
         hint.append(
           t("hintImglink"),
           link("https://imglink.cc", "imglink.cc"),
@@ -282,6 +291,10 @@
           "・",
           link("https://imglink.cc/dashboard", t("dashboard"))
         );
+      } else if (hostName === "catbox") {
+        hint.append(t("hintCatbox"), link("https://catbox.moe", "catbox.moe"));
+      } else if (hostName === "litterbox") {
+        hint.append(t("hintLitterbox"), link("https://litterbox.catbox.moe", "litterbox.catbox.moe"));
       } else {
         hint.append(
           t("hintUguu"),
@@ -297,10 +310,7 @@
         updateHint();
       },
     });
-    [
-      ["uguu", "optUguu"],
-      ["imglink", "optImglink"],
-    ].forEach(([v, key]) => select.append(el("option", { value: v, text: t(key) })));
+    HOST_OPTIONS.forEach(([v, key]) => select.append(el("option", { value: v, text: t(key) })));
     select.value = settings.choice;
     if (select.value !== settings.choice) select.value = "uguu";
     updateHint();
@@ -428,7 +438,8 @@
             e.preventDefault();
             e.stopPropagation();
             if (busy) return;
-            select.value = select.value === "uguu" ? "imglink" : "uguu";
+            const values = HOST_OPTIONS.map(([v]) => v);
+            select.value = values[(values.indexOf(select.value) + 1) % values.length];
             select.dispatchEvent(new Event("change", { bubbles: true }));
             checkbox.checked = true;
             await upload(false, [item]);
@@ -586,7 +597,7 @@
             continue;
           }
           activeRequestId = crypto.randomUUID();
-          const targetName = t(target === "imglink" ? "optImglink" : "optUguu");
+          const targetName = t(HOST_LABEL_KEYS[target] || "optUguu");
           const uploadStartedAt = Date.now();
           const updateElapsed = () => {
             const seconds = Math.floor((Date.now() - uploadStartedAt) / 1000);

@@ -3,7 +3,7 @@
     "message": "Discord Image Upload (Confirm Required)"
   },
   "extDesc": {
-    "message": "Only when pasting or dropping images in the Discord channels or servers you specify, a confirmation dialog appears first; after confirming, the image is uploaded to Uguu / ImgLink and the URL is inserted."
+    "message": "Only when pasting or dropping images in the Discord channels or servers you specify, a confirmation dialog appears first; after confirming, the image is uploaded to Uguu / Catbox / Litterbox / ImgLink and the URL is inserted."
   },
   "actionTitle": {
     "message": "Discord Image Upload: Intercept Scope"
@@ -168,11 +168,23 @@
   "uguuTemp": {
     "message": "Files are stored <strong>temporarily</strong>; how long they last is up to Uguu. Images in messages will expire when they are deleted."
   },
+  "catboxHeading": {
+    "message": "Host 2: Catbox (no account needed)"
+  },
+  "catboxKeep": {
+    "message": "Anonymous upload; no registration. Files are kept <strong>permanently</strong> until deleted or taken down."
+  },
+  "litterboxHeading": {
+    "message": "Host 3: Litterbox (no account needed)"
+  },
+  "litterboxTemp": {
+    "message": "Anonymous upload, stored <strong>temporarily</strong> (1, 12, 24 or 72 hours) and deleted automatically when they expire."
+  },
   "officialSite": {
     "message": "Website:"
   },
   "imglinkHeading": {
-    "message": "Host 2: ImgLink (registration required)"
+    "message": "Host 4: ImgLink (registration required)"
   },
   "imglinkIntro": {
     "message": "ImgLink's API upload requires an API Key. Please <strong>register an account</strong> and create one first:"
@@ -303,6 +315,19 @@
   "optImglink": {
     "message": "ImgLink (API Key needed, see extension options)"
   },
+  "optCatbox": {
+    "message": "Catbox (permanent storage)"
+  },
+  "optLitterbox": {
+    "message": "Litterbox (temporary, up to 72 hours)"
+  },
+  "hintCatbox": {
+    "message": "Catbox needs no account and keeps files permanently. Anyone with the URL can see them. Website:"
+  },
+  "hintLitterbox": {
+    "message": "Litterbox needs no account; files last up to 72 hours, after which images in messages stop working. Website:"
+  },
+  "uploadCancelled": { "message": "Upload cancelled" },
   "cancelUpload": {
     "message": "Cancel (don't upload)"
   },

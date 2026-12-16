@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "default_locale": "zh_TW",
   "name": "__MSG_extName__",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "Sid-1996",
   "description": "__MSG_extDesc__",
   "icons": {
@@ -16,7 +16,9 @@
     "https://stoat.chat/*",
     "https://*.stoat.chat/*",
     "https://uguu.se/*",
-    "https://imglink.cc/*"
+    "https://imglink.cc/*",
+    "https://catbox.moe/*",
+    "https://litterbox.catbox.moe/*"
   ],
   "action": {
     "default_title": "__MSG_actionTitle__",

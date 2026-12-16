@@ -9,6 +9,7 @@ const historyMsgEl = $("historyMsg");
 const historySearchEl = $("historySearch");
 const historyTargetEl = $("historyTarget");
 const historyDateEl = $("historyDate");
+const HOST_NAMES = { uguu: "Uguu", imglink: "ImgLink", catbox: "Catbox", litterbox: "Litterbox" };
 let uploadHistory = [];
 
 function historyMessage(message, ok = true) {
@@ -60,7 +61,7 @@ function renderHistory() {
 
     const meta = document.createElement("div");
     meta.className = "historyMeta";
-    const targetName = entry.target === "imglink" ? "ImgLink" : entry.target === "uguu" ? "Uguu" : t("unknownTarget");
+    const targetName = HOST_NAMES[entry.target] || t("unknownTarget");
     const date = Number(entry.at) ? new Date(Number(entry.at)).toLocaleString() : t("unknownDate");
     meta.textContent = `${targetName} · ${date}`;
     const checkResult = document.createElement("div");

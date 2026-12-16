@@ -3,7 +3,7 @@
     "message": "Discord 画像アップロード（確認必須）"
   },
   "extDesc": {
-    "message": "指定した Discord のチャンネルまたはサーバーで画像を貼り付け・ドラッグしたときに確認ダイアログを表示し、確認後に Uguu / ImgLink へアップロードして画像 URL を挿入します。"
+    "message": "指定した Discord のチャンネルまたはサーバーで画像を貼り付け・ドラッグしたときに確認ダイアログを表示し、確認後に Uguu / Catbox / Litterbox / ImgLink へアップロードして画像 URL を挿入します。"
   },
   "actionTitle": {
     "message": "Discord 画像アップロード: 対象範囲"
@@ -168,11 +168,23 @@
   "uguuTemp": {
     "message": "ファイルは<strong>一時保存</strong>され、保存期間は Uguu が決めます。期限切れになるとメッセージの画像が表示されなくなります。"
   },
+  "catboxHeading": {
+    "message": "画像ソース 2: Catbox（アカウント不要）"
+  },
+  "catboxKeep": {
+    "message": "匿名アップロードで登録は不要です。ファイルは削除・取り下げされるまで<strong>永続保存</strong>されます。"
+  },
+  "litterboxHeading": {
+    "message": "画像ソース 3: Litterbox（アカウント不要）"
+  },
+  "litterboxTemp": {
+    "message": "匿名アップロードで、<strong>一時保存</strong>（1・12・24・72 時間）され、期限が切れると自動削除されます。"
+  },
   "officialSite": {
     "message": "公式サイト:"
   },
   "imglinkHeading": {
-    "message": "画像ソース 2: ImgLink（要登録）"
+    "message": "画像ソース 4: ImgLink（要登録）"
   },
   "imglinkIntro": {
     "message": "ImgLink の API アップロードには API Key が必要です。先に<strong>アカウントを登録</strong>してキーを作成してください:"
@@ -303,6 +315,19 @@
   "optImglink": {
     "message": "ImgLink（API Key が必要、拡張のオプションを参照）"
   },
+  "optCatbox": {
+    "message": "Catbox（永続保存）"
+  },
+  "optLitterbox": {
+    "message": "Litterbox（一時保存、最大 72 時間）"
+  },
+  "hintCatbox": {
+    "message": "Catbox はアカウント不要で、ファイルは永続保存されます。URL を知る人は誰でも見られます。公式サイト:"
+  },
+  "hintLitterbox": {
+    "message": "Litterbox はアカウント不要で、ファイルは最大 72 時間保存され、期限切れ後はメッセージの画像が表示されなくなります。公式サイト:"
+  },
+  "uploadCancelled": { "message": "アップロードをキャンセルしました" },
   "cancelUpload": {
     "message": "キャンセル（アップロードしない）"
   },
