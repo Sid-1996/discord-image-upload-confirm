@@ -41,6 +41,7 @@
 - `storage`:保存上述本機設定與上傳紀錄。
 - `https://discord.com/*`、`https://stoat.chat/*`、`https://*.stoat.chat/*`:在 Discord 或 Stoat 網頁版攔截貼上 / 拖曳的圖片,並把網址插回輸入框。
 - `https://uguu.se/*`、`https://imglink.cc/*`、`https://catbox.moe/*`:把圖片傳到你選擇的圖床。
+- `https://api.github.com/*`:查詢 GitHub Releases 是否有新版本(只讀取版本號與連結,不自動下載或更新)。
 
 ## 你的控制權
 
@@ -65,5 +66,5 @@ The extension uses an external image URL in the Discord / Stoat message instead 
 - The current tab URL/title is used in memory only to detect the active Discord or Stoat channel.
 - Manually checking a history link loads that image from its host. A failed check does not prove the image was deleted.
 - We never read your Discord or Stoat account data, message content, or browsing history, and we never send your data back to the developer.
-- Permissions: `storage` for local settings; Discord/Stoat/Uguu/Catbox/ImgLink host access for the features described above.
+- Permissions: `storage` for local settings; Discord/Stoat/Uguu/Catbox/ImgLink host access, and GitHub API access to check for new releases (never downloads or updates automatically).
 - Contact: https://github.com/Sid-1996

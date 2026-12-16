@@ -443,6 +443,16 @@
   "sponsorPaypal": {
     "message": "Donate (PayPal)"
   },
+  "updateAvailable": {
+    "message": "A new version $version$ is available",
+    "placeholders": { "version": { "content": "$1", "example": "v1.3.0" } }
+  },
+  "updateHint": {
+    "message": "This extension does not update automatically. Download the new ZIP and reload it yourself."
+  },
+  "viewRelease": {
+    "message": "View release"
+  },
   "popupAuthor": {
     "message": "by Sid-1996"
   }

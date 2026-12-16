@@ -443,6 +443,16 @@
   "sponsorPaypal": {
     "message": "赞助(PayPal)"
   },
+  "updateAvailable": {
+    "message": "有新版本 $version$ 可用",
+    "placeholders": { "version": { "content": "$1", "example": "v1.3.0" } }
+  },
+  "updateHint": {
+    "message": "本扩展不会自动更新,请自行下载新版 ZIP 并重新加载。"
+  },
+  "viewRelease": {
+    "message": "查看 Release"
+  },
   "popupAuthor": {
     "message": "作者 Sid-1996"
   }

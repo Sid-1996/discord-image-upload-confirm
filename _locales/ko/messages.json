@@ -443,6 +443,16 @@
   "sponsorPaypal": {
     "message": "후원 (PayPal)"
   },
+  "updateAvailable": {
+    "message": "새 버전 $version$이(가) 있습니다",
+    "placeholders": { "version": { "content": "$1", "example": "v1.3.0" } }
+  },
+  "updateHint": {
+    "message": "이 확장 프로그램은 자동으로 업데이트되지 않습니다. 새 ZIP을 내려받아 직접 다시 로드하세요."
+  },
+  "viewRelease": {
+    "message": "릴리스 보기"
+  },
   "popupAuthor": {
     "message": "작가 Sid-1996"
   }

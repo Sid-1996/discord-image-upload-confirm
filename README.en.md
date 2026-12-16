@@ -18,6 +18,7 @@ If you cannot upload an image directly in Discord or Stoat, or need to turn a pa
 - Review images and choose a host before uploading, or enable automatic upload.
 - See file-reading status, elapsed upload time, and actionable error details. Cancel a batch or skip its current image.
 - Retry a failed image with the other host. ImgLink requires your own API key.
+- Get a toolbar badge and menu notice when a new release exists; the extension never downloads or updates itself.
 - Detect newly uploaded duplicate images using a chunked local hash; reuse an existing URL or upload again.
 - Search upload history, filter by host or date, copy or delete entries, and manually check whether an image link loads.
 

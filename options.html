@@ -46,6 +46,7 @@
     .thumb { display: inline-grid; place-items: center; width: 36px; height: 28px; border-radius: 6px; background: #fff0f3; }
     .sponsor:hover .thumb { background: #ffe0e7; }
     .heart { width: 18px; height: 18px; fill: #e0245e; display: block; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
@@ -58,6 +59,12 @@
       <li data-i18n="warnPublic">任何人只要拿到圖片網址就能看到圖片,請不要上傳不想讓別人看到的內容。</li>
       <li data-i18n="warnCancel">每次上傳前都會跳出確認視窗,按「取消」不會上傳任何東西。</li>
     </ul>
+  </div>
+
+  <div class="card warn hidden" id="updateCard">
+    <h2 id="updateTitle"></h2>
+    <p data-i18n="updateHint">本擴充不會自動更新,請自行下載新版 ZIP 並重新載入。</p>
+    <p><a id="updateLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="viewRelease">查看 Release</a></p>
   </div>
 
   <div class="card">

@@ -137,4 +137,12 @@ function render() {
   $("openOptions").addEventListener("click", () => chrome.runtime.openOptionsPage());
 
   render();
+
+  // 有新版本時顯示提示(由背景程式定期檢查,不自動下載或更新)
+  const { updateCheck } = await chrome.storage.local.get("updateCheck");
+  if (updateCheck?.newer && updateCheck.url) {
+    $("updateTitle").textContent = t("updateAvailable", [updateCheck.latest || ""]);
+    $("updateLink").href = updateCheck.url;
+    $("updateBox").classList.remove("hidden");
+  }
 })();

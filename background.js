@@ -7,6 +7,10 @@ const TIMEOUT_MS = 120000;
 const HISTORY_LIMIT = 200;
 const activeUploads = new Map();
 
+// 只查詢 GitHub Releases 是否有新版本,不自動下載或更新
+const UPDATE_API_URL = "https://api.github.com/repos/Sid-1996/discord-image-upload-confirm/releases/latest";
+const UPDATE_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
+
 function uploadError(message, code) {
   const error = new Error(message);
   error.code = code;
@@ -182,3 +186,53 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     });
   return true; // 非同步回應
 });
+
+// ---------- 版本更新提示 ----------
+// 定期查 GitHub Releases,有新版本時在工具列圖示顯示紅點並在選單提示。
+// 不自動下載、不自動更新:由使用者自行下載新版 ZIP 重新載入。
+function compareVersions(a, b) {
+  const pa = String(a).replace(/^v/i, "").split(".").map((n) => parseInt(n, 10) || 0);
+  const pb = String(b).replace(/^v/i, "").split(".").map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const diff = (pa[i] || 0) - (pb[i] || 0);
+    if (diff) return diff > 0 ? 1 : -1;
+  }
+  return 0;
+}
+
+async function setUpdateBadge(hasUpdate) {
+  try {
+    if (hasUpdate) await chrome.action.setBadgeBackgroundColor({ color: "#d93025" });
+    await chrome.action.setBadgeText({ text: hasUpdate ? "!" : "" });
+  } catch (_) {}
+}
+
+async function checkForUpdate(force = false) {
+  try {
+    const { updateCheck = {} } = await chrome.storage.local.get("updateCheck");
+    if (!force && Date.now() - (Number(updateCheck.at) || 0) < UPDATE_CHECK_INTERVAL_MS) return;
+    const r = await fetch(UPDATE_API_URL, { headers: { Accept: "application/vnd.github+json" } });
+    const j = r.ok ? await r.json() : null;
+    const latest = typeof j?.tag_name === "string" ? j.tag_name : null;
+    const info = {
+      at: Date.now(),
+      latest,
+      url: typeof j?.html_url === "string" ? j.html_url : null,
+      newer: !!latest && compareVersions(latest, chrome.runtime.getManifest().version) > 0,
+    };
+    await chrome.storage.local.set({ updateCheck: info });
+    await setUpdateBadge(info.newer);
+  } catch (_) {
+    // 離線、速率限制或 API 變動時靜默失敗,不影響上傳功能
+  }
+}
+
+chrome.runtime.onInstalled.addListener(() => checkForUpdate(true));
+chrome.runtime.onStartup.addListener(() => checkForUpdate());
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm?.name === "updateCheck") checkForUpdate();
+});
+try {
+  chrome.alarms.create("updateCheck", { periodInMinutes: UPDATE_CHECK_INTERVAL_MS / 60000 });
+} catch (_) {}
+checkForUpdate();

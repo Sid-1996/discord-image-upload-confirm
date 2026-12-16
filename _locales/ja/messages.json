@@ -443,6 +443,16 @@
   "sponsorPaypal": {
     "message": "寄付 (PayPal)"
   },
+  "updateAvailable": {
+    "message": "新しいバージョン $version$ があります",
+    "placeholders": { "version": { "content": "$1", "example": "v1.3.0" } }
+  },
+  "updateHint": {
+    "message": "本拡張は自動更新されません。新しい ZIP をダウンロードしてご自身で再読み込みしてください。"
+  },
+  "viewRelease": {
+    "message": "リリースを見る"
+  },
   "popupAuthor": {
     "message": "作者 Sid-1996"
   }

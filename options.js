@@ -362,3 +362,12 @@ urlInput.addEventListener("keydown", (e) => {
   modeEl.value = scope.mode;
   renderRules();
 })();
+
+// ---------- 版本更新提示 ----------
+// 由背景程式定期檢查,這裡只顯示結果;不自動下載或更新。
+chrome.storage.local.get("updateCheck").then(({ updateCheck }) => {
+  if (!updateCheck?.newer || !updateCheck.url) return;
+  $("updateTitle").textContent = t("updateAvailable", [updateCheck.latest || ""]);
+  $("updateLink").href = updateCheck.url;
+  $("updateCard").classList.remove("hidden");
+});

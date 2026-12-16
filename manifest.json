@@ -10,14 +10,15 @@
     "48": "icon-48.png",
     "128": "icon-128.png"
   },
-  "permissions": ["storage"],
+  "permissions": ["storage", "alarms"],
   "host_permissions": [
     "https://discord.com/*",
     "https://stoat.chat/*",
     "https://*.stoat.chat/*",
     "https://uguu.se/*",
     "https://imglink.cc/*",
-    "https://catbox.moe/*"
+    "https://catbox.moe/*",
+    "https://api.github.com/*"
   ],
   "action": {
     "default_title": "__MSG_actionTitle__",
