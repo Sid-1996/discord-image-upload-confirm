@@ -4,7 +4,7 @@
 
 🌐 [프로젝트 웹사이트 및 설치 안내](https://sid-1996.github.io/discord-image-upload-confirm/ko/)
 
-Discord 또는 Stoat 웹에서 붙여넣거나 끌어 놓은 이미지를 Uguu, Catbox, Litterbox 또는 ImgLink에 업로드한 뒤, 생성된 URL을 메시지 입력란에 넣는 Chrome / Edge 확장 프로그램입니다. 이미지는 선택한 외부 호스트로 전송되며 Discord / Stoat에는 이미지 첨부 파일이 아닌 URL 텍스트가 입력됩니다.
+Discord 또는 Stoat 웹에서 붙여넣거나 끌어 놓은 이미지를 Uguu, Catbox 또는 ImgLink에 업로드한 뒤, 생성된 URL을 메시지 입력란에 넣는 Chrome / Edge 확장 프로그램입니다. 이미지는 선택한 외부 호스트로 전송되며 Discord / Stoat에는 이미지 첨부 파일이 아닌 URL 텍스트가 입력됩니다.
 
 ## 이미지 URL을 사용하는 이유
 
@@ -28,7 +28,7 @@ Discord나 Stoat에서 이미지를 직접 업로드할 수 없거나 붙여넣�
 3. **압축해제된 확장 프로그램을 로드합니다**를 선택하고 `manifest.json`이 있는 폴더를 지정합니다.
 4. Discord 또는 Stoat 탭을 새로고침합니다.
 
-ImgLink를 사용하려면 확장 프로그램의 **세부정보 → 확장 프로그램 옵션**에서 본인 API Key를 설정하세요. Uguu, Catbox, Litterbox는 계정이 필요하지 않습니다.
+ImgLink를 사용하려면 확장 프로그램의 **세부정보 → 확장 프로그램 옵션**에서 본인 API Key를 설정하세요. Uguu, Catbox는 계정이 필요하지 않습니다.
 
 ## 사용 방법
 
@@ -48,7 +48,7 @@ ImgLink를 사용하려면 확장 프로그램의 **세부정보 → 확장 프�
 
 이미지는 선택한 외부 호스트로 전송됩니다. URL을 아는 사람은 이미지를 볼 수 있으며 호스트 정책에 따라 파일이 삭제될 수도 있습니다. 분할 해시는 동일 이미지 감지 목적으로 로컬에 저장되며 이미지 자체는 포함하지 않습니다. 자세한 내용은 [개인정보 처리방침](PRIVACY.md)을 확인하세요.
 
-이 확장 프로그램은 Discord, Stoat, Uguu, Catbox, Litterbox, ImgLink와 제휴 관계가 없습니다. 커뮤니티 규칙과 각 서비스 약관을 준수하세요.
+이 확장 프로그램은 Discord, Stoat, Uguu, Catbox, ImgLink와 제휴 관계가 없습니다. 커뮤니티 규칙과 각 서비스 약관을 준수하세요.
 
 ## 개발 및 라이선스
 

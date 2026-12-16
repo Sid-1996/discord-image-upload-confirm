@@ -4,7 +4,7 @@
 
 🌐 [プロジェクトサイトとインストールガイド](https://sid-1996.github.io/discord-image-upload-confirm/ja/)
 
-Discord または Stoat のウェブ版で貼り付け・ドラッグした画像を Uguu、Catbox、Litterbox または ImgLink にアップロードし、取得した URL をメッセージ入力欄に挿入する Chrome / Edge 拡張機能です。画像は選択した外部ホストに送信され、Discord / Stoat には画像添付ではなく URL のテキストが入力されます。
+Discord または Stoat のウェブ版で貼り付け・ドラッグした画像を Uguu、Catbox または ImgLink にアップロードし、取得した URL をメッセージ入力欄に挿入する Chrome / Edge 拡張機能です。画像は選択した外部ホストに送信され、Discord / Stoat には画像添付ではなく URL のテキストが入力されます。
 
 ## 画像 URL を使う理由
 
@@ -28,7 +28,7 @@ Discord や Stoat で画像を直接アップロードできない場合や、�
 3. 「パッケージ化されていない拡張機能を読み込む」を選び、`manifest.json` を含む展開先フォルダーを指定します。
 4. Discord または Stoat のタブを再読み込みします。
 
-ImgLink を使う場合は、拡張機能の「詳細 → 拡張機能のオプション」で自分の API Key を設定してください。Uguu、Catbox、Litterbox はアカウント不要です。
+ImgLink を使う場合は、拡張機能の「詳細 → 拡張機能のオプション」で自分の API Key を設定してください。Uguu、Catbox はアカウント不要です。
 
 ## 使い方
 
@@ -48,7 +48,7 @@ ImgLink を使う場合は、拡張機能の「詳細 → 拡張機能のオプ�
 
 画像は選択した外部ホストに送信されます。URL を知っている人は画像を閲覧できる場合があり、ホストのポリシーによりファイルが削除されることもあります。分割ハッシュは同一画像の検出に使うためローカルに保存されますが、画像そのものは含みません。詳しくは[プライバシーポリシー](PRIVACY.md)をご覧ください。
 
-本拡張機能は Discord、Stoat、Uguu、Catbox、Litterbox、ImgLink とは無関係です。各コミュニティのルールとサービス利用規約を守ってください。
+本拡張機能は Discord、Stoat、Uguu、Catbox、ImgLink とは無関係です。各コミュニティのルールとサービス利用規約を守ってください。
 
 ## 開発とライセンス
 
