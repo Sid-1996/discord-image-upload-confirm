@@ -8,15 +8,14 @@
   const DISCORD_EDITOR_SELECTOR = '[role="textbox"][data-slate-editor="true"]';
   const STOAT_EDITOR_SELECTOR = '.cm-editor .cm-content';
   const EDITORS = [DISCORD_EDITOR_SELECTOR, STOAT_EDITOR_SELECTOR];
-  const DEFAULT_SETTINGS = { choice: "uguu", autoConfirm: false }; // choice 是圖床選項值(如 "uguu"、"litterbox:72h");autoConfirm=true → 直接上傳、不彈視窗
-  // 圖床選項:值可帶「:時間」(Litterbox 用)。陣列順序也是「改用另一個圖床」的輪替順序。
+  const DEFAULT_SETTINGS = { choice: "uguu", autoConfirm: false }; // choice 是圖床選項值(如 "uguu");autoConfirm=true → 直接上傳、不彈視窗
+  // 圖床選項;陣列順序也是「改用另一個圖床」的輪替順序。
   const HOST_OPTIONS = [
     ["uguu", "optUguu"],
     ["catbox", "optCatbox"],
-    ["litterbox:72h", "optLitterbox"],
     ["imglink", "optImglink"],
   ];
-  const HOST_LABEL_KEYS = { uguu: "optUguu", catbox: "optCatbox", litterbox: "optLitterbox", imglink: "optImglink" };
+  const HOST_LABEL_KEYS = { uguu: "optUguu", catbox: "optCatbox", imglink: "optImglink" };
 
   const findEditor = () => {
     for (const sel of EDITORS) {
@@ -281,7 +280,7 @@
     const hint = el("div", { class: "hint" });
     const updateHint = () => {
       hint.replaceChildren();
-      const hostName = select.value.split(":")[0];
+      const hostName = select.value;
       if (hostName === "imglink") {
         hint.append(
           t("hintImglink"),
@@ -293,8 +292,6 @@
         );
       } else if (hostName === "catbox") {
         hint.append(t("hintCatbox"), link("https://catbox.moe", "catbox.moe"));
-      } else if (hostName === "litterbox") {
-        hint.append(t("hintLitterbox"), link("https://litterbox.catbox.moe", "litterbox.catbox.moe"));
       } else {
         hint.append(
           t("hintUguu"),
@@ -471,7 +468,7 @@
       if (busy) return;
       const sel = selectedItems || items.filter((i) => !i.done && i.checkbox.checked);
       if (!sel.length) return;
-      const [target, time] = select.value.split(":");
+      const target = select.value;
       const okUrls = [];
       busy = true;
       note.textContent = "";
@@ -614,7 +611,6 @@
               dataUrl,
               name: it.file.name,
               target,
-              time,
               fingerprint: it.fingerprint,
             });
           } catch (e) {

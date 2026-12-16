@@ -9,7 +9,7 @@ const historyMsgEl = $("historyMsg");
 const historySearchEl = $("historySearch");
 const historyTargetEl = $("historyTarget");
 const historyDateEl = $("historyDate");
-const HOST_NAMES = { uguu: "Uguu", imglink: "ImgLink", catbox: "Catbox", litterbox: "Litterbox" };
+const HOST_NAMES = { uguu: "Uguu", imglink: "ImgLink", catbox: "Catbox" };
 let uploadHistory = [];
 
 function historyMessage(message, ok = true) {

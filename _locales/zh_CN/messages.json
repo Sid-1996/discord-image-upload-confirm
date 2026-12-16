@@ -3,7 +3,7 @@
     "message": "Discord 图片上传(需确认)"
   },
   "extDesc": {
-    "message": "只在你指定的 Discord 频道或服务器中,粘贴或拖曳图片时先弹出确认窗口,确认后才上传到 Uguu / Catbox / Litterbox / ImgLink 并插入图片网址。"
+    "message": "只在你指定的 Discord 频道或服务器中,粘贴或拖曳图片时先弹出确认窗口,确认后才上传到 Uguu / Catbox / ImgLink 并插入图片网址。"
   },
   "actionTitle": {
     "message": "Discord 图片上传:拦截范围"
@@ -174,17 +174,11 @@
   "catboxKeep": {
     "message": "匿名上传,不需要注册。文件会<strong>持续保存</strong>,直到被删除或下架。"
   },
-  "litterboxHeading": {
-    "message": "图源 3:Litterbox(不需要帐号)"
-  },
-  "litterboxTemp": {
-    "message": "匿名上传,<strong>临时保存</strong>(1、12、24 或 72 小时),到期自动删除。"
-  },
   "officialSite": {
     "message": "官网:"
   },
   "imglinkHeading": {
-    "message": "图源 4:ImgLink(需要自己注册)"
+    "message": "图源 3:ImgLink(需要自己注册)"
   },
   "imglinkIntro": {
     "message": "ImgLink 的 API 上传需要 API Key,请<strong>自行注册帐号</strong>后建立:"
@@ -318,14 +312,8 @@
   "optCatbox": {
     "message": "Catbox(永久保存)"
   },
-  "optLitterbox": {
-    "message": "Litterbox(临时保存,最多 72 小时)"
-  },
   "hintCatbox": {
     "message": "Catbox 不需要帐号,文件会持续保存;知道网址的人都能看到。官网:"
-  },
-  "hintLitterbox": {
-    "message": "Litterbox 不需要帐号,文件最多保存 72 小时,到期后消息里的图片会失效。官网:"
   },
   "uploadCancelled": { "message": "已取消上传" },
   "cancelUpload": {

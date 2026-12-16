@@ -3,7 +3,7 @@
     "message": "Discord 圖片上傳(需確認)"
   },
   "extDesc": {
-    "message": "只在你指定的 Discord 頻道或伺服器中,貼上或拖曳圖片時先跳出確認視窗,確認後才上傳到 Uguu / Catbox / Litterbox / ImgLink 並插入圖片網址。"
+    "message": "只在你指定的 Discord 頻道或伺服器中,貼上或拖曳圖片時先跳出確認視窗,確認後才上傳到 Uguu / Catbox / ImgLink 並插入圖片網址。"
   },
   "actionTitle": {
     "message": "Discord 圖片上傳:攔截範圍"
@@ -174,17 +174,11 @@
   "catboxKeep": {
     "message": "匿名上傳,不需要註冊。檔案<strong>持續保存</strong>,直到被刪除或下架。"
   },
-  "litterboxHeading": {
-    "message": "圖源 3:Litterbox(不需要帳號)"
-  },
-  "litterboxTemp": {
-    "message": "匿名上傳,<strong>暫時保存</strong>(1、12、24 或 72 小時),到期自動刪除。"
-  },
   "officialSite": {
     "message": "官網:"
   },
   "imglinkHeading": {
-    "message": "圖源 4:ImgLink(需要自己註冊)"
+    "message": "圖源 3:ImgLink(需要自己註冊)"
   },
   "imglinkIntro": {
     "message": "ImgLink 的 API 上傳需要 API Key,請<strong>自行註冊帳號</strong>後建立:"
@@ -318,14 +312,8 @@
   "optCatbox": {
     "message": "Catbox(永久保存)"
   },
-  "optLitterbox": {
-    "message": "Litterbox(暫時保存,最多 72 小時)"
-  },
   "hintCatbox": {
     "message": "Catbox 不需要帳號,檔案會持續保存;知道網址的人都能看到。官網:"
-  },
-  "hintLitterbox": {
-    "message": "Litterbox 不需要帳號,檔案最多保存 72 小時,到期後訊息裡的圖片會失效。官網:"
   },
   "uploadCancelled": { "message": "已取消上傳" },
   "cancelUpload": {

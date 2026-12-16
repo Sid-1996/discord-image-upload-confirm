@@ -1,5 +1,5 @@
 // background service worker:負責實際上傳(避開網頁的 CORS 限制)
-// 支援:uguu / imglink / catbox / litterbox
+// 支援:uguu / imglink / catbox
 
 importScripts("i18n.js");
 
@@ -17,11 +17,7 @@ const ENDPOINTS = {
   uguu: "https://uguu.se/upload",
   imglink: "https://imglink.cc/api/v1/upload",
   catbox: "https://catbox.moe/user/api.php",
-  litterbox: "https://litterbox.catbox.moe/resources/internals/api.php",
 };
-
-// Litterbox 的保存期限只接受這四種值
-const LITTERBOX_TIMES = ["1h", "12h", "24h", "72h"];
 
 async function fetchWithTimeout(url, options, ctrl) {
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
@@ -50,6 +46,15 @@ const tryJson = (text) => {
 };
 const isUrl = (s) => typeof s === "string" && s.startsWith("https://");
 
+// 圖床的錯誤回應可能是整頁 HTML(例如 500 錯誤頁),只取 <title> 或去掉標籤的文字,
+// 避免把整頁 HTML 塞進使用者的錯誤訊息。
+function briefError(text) {
+  const raw = String(text || "");
+  const title = raw.match(/<title[^>]*>([^<]*)<\/title>/i);
+  if (title) return title[1].trim().slice(0, 120);
+  return raw.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
+}
+
 // ---------- 各圖床 ----------
 async function uploadUguu(blob, name, ctrl) {
   const form = new FormData();
@@ -57,7 +62,7 @@ async function uploadUguu(blob, name, ctrl) {
   const { r, text } = await fetchWithTimeout(ENDPOINTS.uguu, { method: "POST", body: form }, ctrl);
   const j = tryJson(text);
   const url = j?.files?.[0]?.url || (isUrl(text) ? text : null);
-  if (!r.ok) throw uploadError(`HTTP ${r.status}: ${(j?.description || text).slice(0, 200)}`, "http");
+  if (!r.ok) throw uploadError(`HTTP ${r.status}: ${(j?.description || briefError(text))}`, "http");
   if (!isUrl(url)) throw uploadError(t("uploadResponseError"), "response");
   return url;
 }
@@ -83,20 +88,18 @@ async function uploadImglink(blob, name, ctrl) {
     j?.images?.[0]?.url ||
     j?.data?.images?.[0]?.url ||
     null;
-  if (!r.ok) throw uploadError(`HTTP ${r.status}: ${(j?.error || j?.message || text).toString().slice(0, 200)}`, "http");
+  if (!r.ok) throw uploadError(`HTTP ${r.status}: ${(j?.error || j?.message || briefError(text)).toString()}`, "http");
   if (!isUrl(url)) throw uploadError(t("uploadResponseError"), "response");
   return url;
 }
 
-// Catbox 與 Litterbox 同一種 API 格式,回應是純文字網址。
-// Litterbox 多帶 time(1h/12h/24h/72h),Catbox 則永久保存。
-async function uploadCatboxLike(endpoint, blob, name, ctrl, time) {
+// Catbox 的 API 回應是純文字網址。
+async function uploadCatbox(blob, name, ctrl) {
   const form = new FormData();
   form.append("reqtype", "fileupload");
-  if (time) form.append("time", LITTERBOX_TIMES.includes(time) ? time : "72h");
   form.append("fileToUpload", blob, name);
-  const { r, text } = await fetchWithTimeout(endpoint, { method: "POST", body: form }, ctrl);
-  if (!r.ok) throw uploadError(`HTTP ${r.status}: ${text.slice(0, 200)}`, "http");
+  const { r, text } = await fetchWithTimeout(ENDPOINTS.catbox, { method: "POST", body: form }, ctrl);
+  if (!r.ok) throw uploadError(`HTTP ${r.status}: ${briefError(text)}`, "http");
   if (!isUrl(text)) throw uploadError(t("uploadResponseError"), "response");
   return text;
 }
@@ -112,7 +115,7 @@ async function saveHistory(entry) {
   }
 }
 
-async function upload({ dataUrl, name, target, time, fingerprint }, ctrl) {
+async function upload({ dataUrl, name, target, fingerprint }, ctrl) {
   if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:image/")) {
     throw new Error(t("imageOnly"));
   }
@@ -125,9 +128,7 @@ async function upload({ dataUrl, name, target, time, fingerprint }, ctrl) {
     ? await uploadUguu(blob, fileName, ctrl)
     : target === "imglink"
       ? await uploadImglink(blob, fileName, ctrl)
-      : target === "catbox"
-        ? await uploadCatboxLike(ENDPOINTS.catbox, blob, fileName, ctrl)
-        : await uploadCatboxLike(ENDPOINTS.litterbox, blob, fileName, ctrl, time || "72h");
+      : await uploadCatbox(blob, fileName, ctrl);
 
   await saveHistory({
     url,
